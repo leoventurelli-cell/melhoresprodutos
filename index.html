@@ -31,24 +31,24 @@ h1,h2{font-family:"Archivo Black",Archivo,sans-serif;line-height:1.05;margin:0;f
 
 
 <style>
-/* ===== NATAL (some sozinho depois de 26/12) ===== */
-.natal .hero{background:linear-gradient(180deg,#c8102e 0%,#e2231a 55%,#ff4f1f 100%);position:relative}
-.faixa{display:none;background:#0f5132;color:#fff;text-align:center;font-weight:700;padding:10px 16px;font-size:16px}
+/* ===== TEMAS DE DATAS COMEMORATIVAS (trocam sozinhos pelo calendario) ===== */
+.tema .hero{background:var(--tg,var(--hot));position:relative}
+.faixa{display:none;background:var(--t2,#1d1210);color:#fff;text-align:center;font-weight:700;padding:10px 16px;font-size:16px}
 .faixa a{color:#ffd23f}
-.natal .faixa{display:block}
+.tema .faixa{display:block}
 .guirlanda{display:none;position:absolute;left:0;right:0;top:0;height:34px;pointer-events:none}
-.natal .guirlanda{display:block}
+.tema.natal .guirlanda{display:block}
 .neve{display:none;position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.natal .neve{display:block}
-.neve i{position:absolute;top:-12px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.85;animation:cai linear infinite}
-@keyframes cai{to{transform:translateY(110vh) translateX(30px)}}
-.natal .of .go{background:#0f5132}
-.natal .end{background:#0f2a1d}
+.tema .neve{display:block}
+.neve i{position:absolute;top:-14px;display:block;animation:cai linear infinite;font-style:normal;line-height:1}
+@keyframes cai{to{transform:translateY(110vh) translateX(30px) rotate(200deg)}}
+.tema .of .go{background:var(--t2)}
+.tema .end{background:var(--t3,#1d1210)}
 .selo{display:none;position:absolute;right:24px;top:118px;z-index:2;background:#ffd23f;color:#1d1210;font-family:"Archivo Black";border-radius:999px;padding:8px 16px;transform:rotate(6deg);box-shadow:0 4px 0 #1d1210;font-size:15px}
-.natal .selo{display:inline-block}
+.tema .selo{display:inline-block}
 @media(max-width:760px){.selo{top:auto;bottom:12px;right:12px;font-size:13px}}
 </style>
-<div class="faixa">🎄 Especial de Natal: achadinhos para presentear com desconto. <a href="https://t.me/vendasarima">Receba as ofertas no Telegram →</a></div>
+<div class="faixa"><span id="faixaTxt"></span> <a href="https://t.me/vendasarima">Receba as ofertas no Telegram →</a></div>
 
 <style>
 .hero{background:var(--hot);color:#fff;padding:24px 0 0;overflow:hidden}
@@ -75,7 +75,7 @@ h1,h2{font-family:"Archivo Black",Archivo,sans-serif;line-height:1.05;margin:0;f
 <header class="hero">
   <div class="neve" id="neve" aria-hidden="true"></div>
   <svg class="guirlanda" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q150 30 300 4 T600 4 T900 4 T1200 4" fill="none" stroke="#0f5132" stroke-width="7"/><g id="bolas"></g></svg>
-  <span class="selo" aria-hidden="true">Ofertas de Natal 🎁</span>
+  <span class="selo" id="selo" aria-hidden="true"></span>
   <div class="w">
     <div class="top"><span>Ofertas Incríveis</span><nav><a class="ghost" href="#ofertas">Ofertas de hoje</a><a href="https://t.me/vendasarima">Entrar no Telegram</a></nav></div>
     <div class="hg">
@@ -198,17 +198,44 @@ details p{margin:8px 0 0;color:var(--mut);max-width:65ch}
 <script>
 {
 
-// ===== NATAL: liga de 1/12 a 26/12 =====
-const hoje=new Date();
-if(hoje.getMonth()===11 && hoje.getDate()<=26){
-  document.body.classList.add('natal');
-  document.getElementById('titulo').textContent='Presentes de Natal com desconto de verdade.';
-  const cores=['#ffd23f','#ffffff','#0f5132','#ffd23f','#c8102e'];
-  let b='';for(let i=0;i<24;i++){const x=25+i*48;const y=4+26*Math.abs(Math.sin((x/300)*Math.PI));b+=`<circle cx="${x}" cy="${Math.min(y,26)+5}" r="6" fill="${cores[i%5]}" stroke="#1d1210" stroke-width="1.5"/>`}
-  document.getElementById('bolas').innerHTML=b;
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    let n='';for(let i=0;i<40;i++){const s=3+Math.random()*6;n+=`<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*14}s"></i>`}
-    document.getElementById('neve').innerHTML=n;
+// ===== TEMAS: calendario automatico de datas comemorativas =====
+function pascoa(a){const b=a%19,c=Math.floor(a/100),d=a%100,e=Math.floor(c/4),f=c%4,g=Math.floor((c+8)/25),h=Math.floor((c-g+1)/3),i=(19*b+c-e-h+15)%30,k=Math.floor(d/4),l=d%4,m=(32+2*f+2*k-i-l)%7,n=Math.floor((b+11*i+22*m)/451),mes=Math.floor((i+m-7*n+114)/31),dia=((i+m-7*n+114)%31)+1;return new Date(a,mes-1,dia)}
+function nDomingo(a,mes,n){const d=new Date(a,mes,1);d.setDate(1+((7-d.getDay())%7)+7*(n-1));return d}
+const D=(a,m,d)=>new Date(a,m,d),mais=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+function temas(a){
+  const p=pascoa(a),carn=mais(p,-47),maes=nDomingo(a,4,2),pais=nDomingo(a,7,2);
+  const nov1=D(a,10,1),quinta=mais(nov1,((4-nov1.getDay()+7)%7)+21),bf=mais(quinta,1);
+  return [
+   {id:'anonovo',ini:D(a-1,11,27),fim:D(a,0,2),titulo:'Ano novo, ofertas novas com desconto de verdade.',faixa:'✨ Feliz Ano Novo! Comece o ano economizando.',selo:'Feliz Ano Novo ✨',g:'linear-gradient(180deg,#1b1340,#3b2a8a 60%,#ff4f1f)',c2:'#3b2a8a',c3:'#14102e',p:['✦','✧','•'],pc:['#ffd23f','#fff','#ffb199']},
+   {id:'anonovo',ini:D(a,11,27),fim:D(a+1,0,2),titulo:'Ano novo, ofertas novas com desconto de verdade.',faixa:'✨ Feliz Ano Novo! Comece o ano economizando.',selo:'Feliz Ano Novo ✨',g:'linear-gradient(180deg,#1b1340,#3b2a8a 60%,#ff4f1f)',c2:'#3b2a8a',c3:'#14102e',p:['✦','✧','•'],pc:['#ffd23f','#fff','#ffb199']},
+   {id:'aulas',ini:D(a,0,15),fim:D(a,1,10),titulo:'Volta às aulas com desconto de verdade.',faixa:'🎒 Volta às aulas: material, mochilas e eletrônicos com desconto.',selo:'Volta às aulas 🎒',g:'linear-gradient(180deg,#0b5fa5,#1f88d9 60%,#ff4f1f)',c2:'#0b5fa5',c3:'#082f52',p:['✎','●'],pc:['#ffd23f','#fff']},
+   {id:'carnaval',ini:mais(carn,-10),fim:mais(carn,1),titulo:'Carnaval com desconto de verdade.',faixa:'🎉 Ofertas de Carnaval: tudo para curtir a folia gastando menos.',selo:'Carnaval 🎉',g:'linear-gradient(135deg,#7b1fa2,#e91e63 50%,#ff9800)',c2:'#7b1fa2',c3:'#3c0f50',p:['■','●','▲'],pc:['#ffd23f','#00e5ff','#76ff03','#fff']},
+   {id:'consumidor',ini:D(a,2,10),fim:D(a,2,16),titulo:'Semana do Consumidor: descontos de verdade.',faixa:'🛍️ Semana do Consumidor: as melhores promoções do mês.',selo:'Dia do Consumidor 🛍️',g:'linear-gradient(180deg,#00897b,#26a69a 60%,#ff4f1f)',c2:'#00695c',c3:'#00332c',p:['%','●'],pc:['#ffd23f','#fff']},
+   {id:'pascoa',ini:mais(p,-14),fim:p,titulo:'Páscoa com desconto de verdade.',faixa:'🐣 Especial de Páscoa: presentes e utilidades com desconto.',selo:'Feliz Páscoa 🐣',g:'linear-gradient(180deg,#8e5cd6,#c39bf0 55%,#ff8a65)',c2:'#6a3fb0',c3:'#2e1a52',p:['⬮','●'],pc:['#ffd23f','#fff','#a5d6a7','#f8bbd0']},
+   {id:'maes',ini:mais(maes,-14),fim:maes,titulo:'Presentes para o Dia das Mães com desconto.',faixa:'💐 Dia das Mães: presentes que ela vai amar, com desconto.',selo:'Dia das Mães 💐',g:'linear-gradient(180deg,#d81b60,#f06292 60%,#ff8a65)',c2:'#ad1457',c3:'#4a0b27',p:['❤','✿'],pc:['#fff','#ffd23f','#ffc1e3']},
+   {id:'namorados',ini:D(a,5,1),fim:D(a,5,12),titulo:'Dia dos Namorados com desconto de verdade.',faixa:'❤️ Dia dos Namorados: presentes românticos com desconto.',selo:'Dia dos Namorados ❤️',g:'linear-gradient(180deg,#b71c1c,#e53935 60%,#ff4f1f)',c2:'#8e0000',c3:'#3e0000',p:['❤'],pc:['#fff','#ffc1e3','#ffd23f']},
+   {id:'junina',ini:D(a,5,13),fim:D(a,5,30),titulo:'Arraiá de ofertas com desconto de verdade.',faixa:'🌽 Arraiá de Ofertas: achadinhos juninos com desconto.',selo:'Arraiá de Ofertas 🌽',g:'linear-gradient(180deg,#e65100,#fb8c00 60%,#ffb300)',c2:'#5d4037',c3:'#2e1d16',p:['▼','◆'],pc:['#e53935','#1e88e5','#43a047','#ffd23f','#fff']},
+   {id:'pais',ini:mais(pais,-14),fim:pais,titulo:'Presentes para o Dia dos Pais com desconto.',faixa:'👔 Dia dos Pais: ferramentas, eletrônicos e presentes com desconto.',selo:'Dia dos Pais 👔',g:'linear-gradient(180deg,#0d47a1,#1976d2 60%,#ff4f1f)',c2:'#0d47a1',c3:'#06204a',p:['★','●'],pc:['#ffd23f','#fff']},
+   {id:'criancas',ini:D(a,9,1),fim:D(a,9,12),titulo:'Dia das Crianças com desconto de verdade.',faixa:'🧸 Dia das Crianças: brinquedos e presentes com desconto.',selo:'Dia das Crianças 🧸',g:'linear-gradient(135deg,#00b0ff,#7c4dff 50%,#ff4081)',c2:'#6200ea',c3:'#24005a',p:['●','■','▲','★'],pc:['#ffd23f','#76ff03','#fff','#ff9100']},
+   {id:'onze',ini:D(a,10,8),fim:D(a,10,11),titulo:'11.11: o dia das mega ofertas.',faixa:'⚡ 11.11: as maiores promoções do ano estão chegando.',selo:'11.11 ⚡',g:'linear-gradient(180deg,#ff4f1f,#ff6d00 60%,#ffab00)',c2:'#d84315',c3:'#3e1408',p:['⚡','●'],pc:['#ffd23f','#fff']},
+   {id:'black',ini:mais(bf,-7),fim:mais(bf,3),titulo:'Black Friday: descontos de verdade, sem pegadinha.',faixa:'🖤 Black Friday: só ofertas com desconto real e boa avaliação.',selo:'Black Friday 🖤',g:'linear-gradient(180deg,#000,#1d1210 70%,#ff4f1f)',c2:'#ff4f1f',c3:'#000',p:['%','●'],pc:['#ffd23f','#ff4f1f','#fff']},
+   {id:'natal',ini:D(a,11,1),fim:D(a,11,26),titulo:'Presentes de Natal com desconto de verdade.',faixa:'🎄 Especial de Natal: achadinhos para presentear com desconto.',selo:'Ofertas de Natal 🎁',g:'linear-gradient(180deg,#c8102e 0%,#e2231a 55%,#ff4f1f 100%)',c2:'#0f5132',c3:'#0f2a1d',p:['●'],pc:['#fff']}
+  ];
+}
+{
+  const hoje=new Date(),h=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate());
+  const t=temas(h.getFullYear()).find(x=>h>=x.ini&&h<=x.fim);
+  if(t){
+    const b=document.body;b.classList.add('tema',t.id);
+    b.style.setProperty('--tg',t.g);b.style.setProperty('--t2',t.c2);b.style.setProperty('--t3',t.c3);
+    document.getElementById('titulo').textContent=t.titulo;
+    document.getElementById('faixaTxt').textContent=t.faixa;
+    document.getElementById('selo').textContent=t.selo;
+    if(t.id==='natal'){const cores=['#ffd23f','#ffffff','#0f5132','#ffd23f','#c8102e'];let bo='';for(let i=0;i<24;i++){const x=25+i*48;const y=4+26*Math.abs(Math.sin((x/300)*Math.PI));bo+=`<circle cx="${x}" cy="${Math.min(y,26)+5}" r="6" fill="${cores[i%5]}" stroke="#1d1210" stroke-width="1.5"/>`}document.getElementById('bolas').innerHTML=bo}
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      let n='';for(let i=0;i<40;i++){const sz=8+Math.random()*12;n+=`<i style="left:${Math.random()*100}%;font-size:${sz}px;color:${t.pc[i%t.pc.length]};opacity:.85;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*14}s">${t.p[i%t.p.length]}</i>`}
+      document.getElementById('neve').innerHTML=n;
+    }
   }
 }
 const API = 'https://script.google.com/macros/s/AKfycbwTTnXCRu8VaoSuJxq6G-Ifa3bgDXGcH6FZKzJbVlKfN_vyoXl6cxQwI0p6nPKIMD_KjQ/exec';
