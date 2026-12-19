@@ -31,6 +31,46 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Autorizar teste privado sem revelar credenciais
+        if: ${{ inputs.publicar }}
+        env:
+          CLIENT_ID: ${{ secrets.NEXVENDAS_TEST_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.NEXVENDAS_TEST_CLIENT_SECRET }}
+          AUTH_CODE: ${{ secrets.NEXVENDAS_TEST_AUTH_CODE }}
+          REFRESH_TOKEN: ${{ secrets.NEXVENDAS_TEST_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.parse, urllib.request, urllib.error
+          token = os.environ.get("REFRESH_TOKEN", "").strip()
+          if not token:
+              if not all(os.environ.get(k) for k in ("CLIENT_ID", "CLIENT_SECRET", "AUTH_CODE")):
+                  raise SystemExit("Faltam credenciais do teste ou o código de autorização.")
+              code = os.environ["AUTH_CODE"].strip()
+              if code.startswith("https://"):
+                  code = urllib.parse.parse_qs(urllib.parse.urlparse(code).query).get("code", [""])[0]
+              if not code:
+                  raise SystemExit("Código ausente no endereço de autorização.")
+              payload = urllib.parse.urlencode({
+                  "client_id": os.environ["CLIENT_ID"],
+                  "client_secret": os.environ["CLIENT_SECRET"],
+                  "code": code,
+                  "redirect_uri": "https://developers.google.com/oauthplayground",
+                  "grant_type": "authorization_code",
+              }).encode()
+              try:
+                  with urllib.request.urlopen("https://oauth2.googleapis.com/token", data=payload, timeout=30) as response:
+                      token = json.load(response).get("refresh_token", "")
+              except urllib.error.HTTPError as exc:
+                  raise SystemExit(f"Google recusou o código (HTTP {exc.code}). Verifique se não expirou e se o cliente e URI estão corretos.") from None
+              if not token:
+                  raise SystemExit("Google não retornou um refresh token. Autorize novamente com consentimento offline.")
+          if "\n" in token or "\r" in token:
+              raise SystemExit("Token inválido.")
+          print("::add-mask::" + token)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as out:
+              out.write("YT_REFRESH_TOKEN=" + token + "\n")
+          print("Autorização obtida para esta execução; o canal será validado antes do envio.")
+          PY
       - name: Instalar FFmpeg e fonte
         run: |
           if ! command -v ffmpeg >/dev/null; then
@@ -44,7 +84,6 @@ jobs:
         env:
           YT_CLIENT_ID: ${{ inputs.publicar && secrets.NEXVENDAS_TEST_CLIENT_ID || '' }}
           YT_CLIENT_SECRET: ${{ inputs.publicar && secrets.NEXVENDAS_TEST_CLIENT_SECRET || '' }}
-          YT_REFRESH_TOKEN: ${{ inputs.publicar && secrets.NEXVENDAS_TEST_REFRESH_TOKEN || '' }}
           YT_CHANNEL_ID: ${{ vars.NEXVENDAS_TEST_CHANNEL_ID }}
           YT_PRIVACIDADE: private
           PUBLICAR: ${{ inputs.publicar }}
