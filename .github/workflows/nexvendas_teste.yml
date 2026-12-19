@@ -1,0 +1,66 @@
+name: NEXVENDAS - Teste isolado
+
+# Teste seguro: somente execução manual, sem publicação pública.
+on:
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Enviar um Short PRIVADO ao canal NEXVENDAS? (desmarcado: só gerar vídeo)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexvendas-teste-privado
+  cancel-in-progress: false
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: shorts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: nexvendas-teste-privado
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar FFmpeg e fonte
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          fi
+          mkdir -p fontes
+          [ -f fontes/Poppins-Bold.ttf ] || curl -fSL -o fontes/Poppins-Bold.ttf https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-Bold.ttf
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+      - name: Gerar e testar Short
+        env:
+          YT_CLIENT_ID: ${{ inputs.publicar && secrets.YT_CLIENT_ID || '' }}
+          YT_CLIENT_SECRET: ${{ inputs.publicar && secrets.YT_CLIENT_SECRET || '' }}
+          YT_REFRESH_TOKEN: ${{ inputs.publicar && secrets.YT_REFRESH_TOKEN || '' }}
+          YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
+          YT_PRIVACIDADE: private
+          PUBLICAR: ${{ inputs.publicar }}
+        run: |
+          if [ "$PUBLICAR" = "true" ]; then
+            python achados.py --teste-privado
+          else
+            python achados.py --sem-publicar
+          fi
+      - name: Guardar vídeo para baixar (7 dias)
+        if: ${{ always() && !inputs.publicar }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-nexvendas
+          path: |
+            shorts/saida/achados_*/achados_final.mp4
+            shorts/saida/achados_*/descricao.txt
+          retention-days: 7
+          if-no-files-found: error
