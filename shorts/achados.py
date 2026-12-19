@@ -54,6 +54,10 @@ def salvar_token(refresh: str):
 
 
 def carregar_token() -> str:
+    if config.YT_REFRESH_TOKEN:
+        return config.YT_REFRESH_TOKEN
+    if config._env("NEXVENDAS_PRODUCTION", "") == "1":
+        raise RuntimeError("Falta o refresh token exclusivo do NEXVENDAS nos secrets do GitHub.")
     if not TOKEN.exists():
         raise RuntimeError("NEXVENDAS não conectado ainda (falta rodar o 'Conectar NEXVENDAS').")
     try:
@@ -452,6 +456,15 @@ def publicar(arquivo: Path, rot: dict, texto: str) -> str:
                        scopes=["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"])
     cred.refresh(Request())
     yt = build("youtube", "v3", credentials=cred, cache_discovery=False)
+    canais = yt.channels().list(part="id,snippet", mine=True).execute().get("items", [])
+    esperado = config._env("YT_CHANNEL_ID", "").strip()
+    if len(canais) != 1:
+        raise RuntimeError("Não foi possível confirmar um único canal. Nenhum vídeo foi enviado.")
+    canal = canais[0]
+    titulo = canal.get("snippet", {}).get("title", "").strip()
+    if (esperado and canal.get("id") != esperado) or titulo.casefold() != "nexvendas":
+        raise RuntimeError("Canal autorizado não corresponde ao NEXVENDAS. Nenhum vídeo foi enviado.")
+    print("Canal validado: NEXVENDAS")
     tags = [h.lstrip("#") for h in rot.get("hashtags", [])] + ["achadinhos", "ofertas", "shopee", "promoção"]
     corpo = {
         "snippet": {"title": rot["titulo"][:100], "description": texto, "tags": list(dict.fromkeys(tags))[:15],
@@ -472,16 +485,12 @@ def publicar(arquivo: Path, rot: dict, texto: str) -> str:
     try:
         resp = enviar(corpo, partes)
     except HttpError as e:
-        print(f"   (YouTube recusou um campo extra, enviando sem ele: {str(e)[:160]})")
-        corpo.pop("paidProductPlacementDetails", None)
-        corpo["status"].pop("containsSyntheticMedia", None)
-        resp = enviar(corpo, "snippet,status")
+        raise RuntimeError(f"YouTube recusou o envio (HTTP {e.resp.status}). Nenhuma nova tentativa automática.") from None
     url = f"https://youtube.com/shorts/{resp['id']}"
     priv = resp.get("status", {}).get("privacyStatus")
     print(f"::notice title=NEXVENDAS::{url} ({priv})")
-    if priv == "private" and config.YT_PRIVACIDADE != "private":
-        print("::warning title=NEXVENDAS::O YouTube deixou o vídeo PRIVADO (projeto da API ainda sem auditoria). "
-              "Mude para público no YouTube Studio.")
+    if priv != config.YT_PRIVACIDADE:
+        print("::warning title=NEXVENDAS::A visibilidade solicitada não foi confirmada. Confira o vídeo no Studio; o upload será registrado para evitar duplicatas.")
     return url
 
 
