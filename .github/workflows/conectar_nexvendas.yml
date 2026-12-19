@@ -1,0 +1,39 @@
+name: Conectar NEXVENDAS
+
+on:
+  workflow_dispatch:
+    inputs:
+      codigo:
+        description: "Código (ou o endereço inteiro) que apareceu depois de autorizar o canal NEXVENDAS no Google"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  conectar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: shorts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Trocar o código pelo acesso
+        env:
+          YT_CLIENT_ID: "1013115628081-ut05e81asntq83det5fufittgv7j303h.apps.googleusercontent.com"
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          TIKTOK_REDIRECT_URI: "https://leoventurelli-cell.github.io/autovideo/"
+          CODIGO: ${{ github.event.inputs.codigo }}
+        run: python conectar_nexvendas.py "$CODIGO"
+      - name: Guardar a conexão (criptografada)
+        run: |
+          git config user.name "nexvendas-bot"
+          git config user.email "nexvendas-bot@users.noreply.github.com"
+          git add nexvendas.token conexao.json
+          git commit -m "NEXVENDAS conectado"
+          git pull --rebase && git push
