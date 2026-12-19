@@ -1,0 +1,3 @@
+Solicitação de divulgação autorizada: https://youtube.com/shorts/SAau7fEVvnI
+Destino: Ofertas Incríveis (@vendasarima)
+Este marcador dispara uma única execução; confirme o resultado no GitHub Actions.
