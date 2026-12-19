@@ -2,6 +2,10 @@ name: NEXVENDAS - Divulgar no Telegram
 
 # Separado do robô de ofertas e da publicação do YouTube.
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/nexvendas/divulgados/SAau7fEVvnI.txt'
   workflow_dispatch:
     inputs:
       video_id:
@@ -25,7 +29,7 @@ jobs:
       - name: Validar destino e divulgar o Short
         env:
           BOT_TOKEN: ${{ secrets.NEXVENDAS_TELEGRAM_BOT_TOKEN }}
-          VIDEO_ID: ${{ inputs.video_id }}
+          VIDEO_ID: ${{ github.event_name == 'push' && 'SAau7fEVvnI' || inputs.video_id }}
         run: |
           python3 - <<'PY'
           import json, os, re, unicodedata, urllib.error, urllib.request
