@@ -78,3 +78,8 @@ jobs:
           git config user.email "nexvendas-bot@users.noreply.github.com"
           git add achados_usados.json achados.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "NEXVENDAS: Short publicado" && git pull --rebase && git push)
+      - name: Enviar o mesmo vídeo ao Telegram Ofertas Incríveis
+        if: success() && (github.event_name != 'workflow_dispatch' || inputs.publicar)
+        env:
+          BOT_TOKEN: ${{ secrets.NEXVENDAS_TELEGRAM_BOT_TOKEN }}
+        run: python enviar_telegram.py
