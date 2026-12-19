@@ -44,13 +44,20 @@ jobs:
         run: pip install -r requirements.txt
       - name: Gerar e publicar o Short
         env:
-          YT_CLIENT_ID: "1013115628081-ut05e81asntq83det5fufittgv7j303h.apps.googleusercontent.com"
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CLIENT_ID: ${{ secrets.NEXVENDAS_TEST_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.NEXVENDAS_TEST_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.NEXVENDAS_TEST_REFRESH_TOKEN }}
+          YT_CHANNEL_ID: ${{ vars.NEXVENDAS_TEST_CHANNEL_ID }}
+          NEXVENDAS_PRODUCTION: "1"
           YT_PRIVACIDADE: public
         run: |
           if [ "${{ github.event.inputs.publicar }}" = "false" ]; then
             python achados.py --sem-publicar
           else
+            if [ -z "$YT_CLIENT_ID" ] || [ -z "$YT_CLIENT_SECRET" ] || [ -z "$YT_REFRESH_TOKEN" ]; then
+              echo "::error::Conexão permanente NEXVENDAS incompleta. Nenhum vídeo publicado."
+              exit 1
+            fi
             python achados.py
           fi
       - name: Guardar o vídeo para baixar (7 dias)
