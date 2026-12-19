@@ -29,6 +29,27 @@ h1,h2{font-family:"Archivo Black",Archivo,sans-serif;line-height:1.05;margin:0;f
 </head>
 <body>
 
+
+<style>
+/* ===== NATAL (some sozinho depois de 26/12) ===== */
+.natal .hero{background:linear-gradient(180deg,#c8102e 0%,#e2231a 55%,#ff4f1f 100%);position:relative}
+.faixa{display:none;background:#0f5132;color:#fff;text-align:center;font-weight:700;padding:10px 16px;font-size:16px}
+.faixa a{color:#ffd23f}
+.natal .faixa{display:block}
+.guirlanda{display:none;position:absolute;left:0;right:0;top:0;height:34px;pointer-events:none}
+.natal .guirlanda{display:block}
+.neve{display:none;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.natal .neve{display:block}
+.neve i{position:absolute;top:-12px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.85;animation:cai linear infinite}
+@keyframes cai{to{transform:translateY(110vh) translateX(30px)}}
+.natal .of .go{background:#0f5132}
+.natal .end{background:#0f2a1d}
+.selo{display:none;position:absolute;right:16px;top:44px;background:#ffd23f;color:#1d1210;font-family:"Archivo Black";border-radius:999px;padding:8px 16px;transform:rotate(6deg);box-shadow:0 4px 0 #1d1210;font-size:15px}
+.natal .selo{display:inline-block}
+@media(max-width:760px){.selo{top:auto;bottom:12px;right:12px;font-size:13px}}
+</style>
+<div class="faixa">🎄 Especial de Natal: achadinhos para presentear com desconto. <a href="https://t.me/vendasarima">Receba as ofertas no Telegram →</a></div>
+
 <style>
 .hero{background:var(--hot);color:#fff;padding:24px 0 0;overflow:hidden}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:19px}
@@ -52,11 +73,14 @@ h1,h2{font-family:"Archivo Black",Archivo,sans-serif;line-height:1.05;margin:0;f
 @media(max-width:760px){.hg{grid-template-columns:minmax(0,1fr)}.note{margin-bottom:28px}.top a.ghost{display:none}}
 </style>
 <header class="hero">
+  <div class="neve" id="neve" aria-hidden="true"></div>
+  <svg class="guirlanda" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q150 30 300 4 T600 4 T900 4 T1200 4" fill="none" stroke="#0f5132" stroke-width="7"/><g id="bolas"></g></svg>
+  <span class="selo" aria-hidden="true">Ofertas de Natal 🎁</span>
   <div class="w">
     <div class="top"><span>Ofertas Incríveis</span><nav><a class="ghost" href="#ofertas">Ofertas de hoje</a><a href="https://t.me/vendasarima">Entrar no Telegram</a></nav></div>
     <div class="hg">
       <div>
-        <h1>Achadinhos com desconto de verdade, todo dia.</h1>
+        <h1 id="titulo">Achadinhos com desconto de verdade, todo dia.</h1>
         <p>A gente garimpa produtos com boa nota, muitas vendas e preço baixo. Veja as ofertas de hoje aqui embaixo ou receba tudo direto no seu Telegram, de graça.</p>
         <a class="btn" href="https://t.me/vendasarima">Receber ofertas no Telegram →</a>
         <div class="note">Grátis · Sem cadastro · Sai quando quiser</div>
@@ -173,6 +197,20 @@ details p{margin:8px 0 0;color:var(--mut);max-width:65ch}
 
 <script>
 {
+
+// ===== NATAL: liga de 1/12 a 26/12 =====
+const hoje=new Date();
+if(hoje.getMonth()===11 && hoje.getDate()<=26){
+  document.body.classList.add('natal');
+  document.getElementById('titulo').textContent='Presentes de Natal com desconto de verdade.';
+  const cores=['#ffd23f','#ffffff','#0f5132','#ffd23f','#c8102e'];
+  let b='';for(let i=0;i<24;i++){const x=25+i*48;const y=4+26*Math.abs(Math.sin((x/300)*Math.PI));b+=`<circle cx="${x}" cy="${Math.min(y,26)+5}" r="6" fill="${cores[i%5]}" stroke="#1d1210" stroke-width="1.5"/>`}
+  document.getElementById('bolas').innerHTML=b;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    let n='';for(let i=0;i<40;i++){const s=3+Math.random()*6;n+=`<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*14}s"></i>`}
+    document.getElementById('neve').innerHTML=n;
+  }
+}
 const API = 'https://script.google.com/macros/s/AKfycbwTTnXCRu8VaoSuJxq6G-Ifa3bgDXGcH6FZKzJbVlKfN_vyoXl6cxQwI0p6nPKIMD_KjQ/exec';
 const steps=[
  ['Entre no canal','Um toque no botão abre o Telegram. É grátis e ninguém vê o seu número.'],
