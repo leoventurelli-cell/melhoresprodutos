@@ -489,7 +489,7 @@ def descricao(rot: dict, itens: list[dict], tema: dict) -> str:
     return "\n".join(linhas)[:4900]
 
 
-def publicar(arquivo: Path, rot: dict, texto: str) -> str:
+def publicar(arquivo: Path, rot: dict, texto: str) -> tuple[str, str]:
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
@@ -536,7 +536,7 @@ def publicar(arquivo: Path, rot: dict, texto: str) -> str:
     print(f"::notice title=NEXVENDAS::{url} ({priv})")
     if priv != config.YT_PRIVACIDADE:
         print("::warning title=NEXVENDAS::A visibilidade solicitada não foi confirmada. Confira o vídeo no Studio; o upload será registrado para evitar duplicatas.")
-    return url
+    return url, priv or ""
 
 
 # ───────────────────────── principal ─────────────────────────
@@ -591,12 +591,17 @@ def main():
 
     url = ""
     if publicar_agora:
-        url = publicar(final, rot, texto)
+        url, privacidade = publicar(final, rot, texto)
         marcar_usados(itens)
         hist = _ler_json(HISTORICO, [])
         hist.append({"data": f"{dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))):%Y-%m-%d %H:%M}", "titulo": rot["titulo"],
                      "url": url, "produtos": [o["nome"] for o in itens]})
         HISTORICO.write_text(json.dumps(hist[-200:], ensure_ascii=False, indent=1), encoding="utf-8")
+        if privacidade == "public":
+            (pasta / "telegram.json").write_text(json.dumps({
+                "url": url, "titulo": rot["titulo"],
+                "itens": [{"nome": o["nome"], "preco": preco_br(o["preco"]), "link": o["link"]} for o in itens],
+            }, ensure_ascii=False), encoding="utf-8")
 
 
 if __name__ == "__main__":
