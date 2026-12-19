@@ -34,6 +34,7 @@ OFERTAS_API = config._env(
 )
 SITE = config._env("SITE_OFERTAS", "melhoresprodutos.duckdns.org")
 TELEGRAM = "https://t.me/vendasarima"
+VITRINE = "https://ofertas-incriveis-vitrine.leo-venturelli.chatgpt.site"
 CANAL_NOME = "NEXVENDAS"
 USADOS = config.PASTA / "achados_usados.json"
 HISTORICO = config.PASTA / "achados.json"
@@ -133,13 +134,56 @@ def buscar_ofertas() -> list[dict]:
 
 
 def escolher(ofertas: list[dict], quantos: int = 99) -> list[dict]:
+    import math
     usados = set(_ler_json(USADOS, []))
-    novas = [o for o in ofertas if str(o.get("id")) not in usados]
+    novas = []
+    vistos = set(usados)
+    for o in ofertas:
+        ident = str(o.get("id") or "")
+        if not ident or ident in vistos or not o.get("nome"):
+            continue
+        vistos.add(ident)
+        novas.append(o)
+
+    def numero(v):
+        try:
+            n = float(v or 0)
+            return n if math.isfinite(n) else 0
+        except (ValueError, TypeError):
+            return 0
 
     def pontos(o):
-        return float(o.get("desc") or 0) * 2 + float(o.get("nota") or 0) * 10 + min(float(o.get("vendas") or 0), 10000) / 500
+        nota = max(0, min(numero(o.get("nota")), 5))
+        desc = max(0, min(numero(o.get("desc")), 100))
+        vendas = max(0, numero(o.get("vendas")))
+        preco = numero(o.get("preco"))
+        acessivel = 12 if 0 < preco <= 80 else 7 if 80 < preco <= 150 else 2 if preco > 150 else 0
+        taxa = max(0, min(numero(o.get("commissionRate")), 1))
+        return nota * 12 + desc * 0.65 + min(math.log10(1 + vendas) * 8, 40) + acessivel + taxa * 20
 
-    return sorted(novas, key=pontos, reverse=True)[:quantos]
+    def categoria(o):
+        nome = _normal(o.get("nome", ""))
+        grupos = (
+            ("cozinha", r"panela|frigideira|air fryer|liquidificador|cozinha|talher|cafeteira|forma de bolo|chaleira|escorredor"),
+            ("eletronicos", r"fone|bluetooth|carregador|celular|smartwatch|teclado|mouse|usb|eletronico|caixa de som|power bank"),
+            ("casa", r"organizador|limpeza|aspirador|luminaria|cortina|lençol|lencol|tapete|prateleira|banheiro|ferramenta"),
+        )
+        return next((cat for cat, padrao in grupos if re.search(padrao, nome)), "outros")
+
+    # Alterna os grupos sem sacrificar a ordem de qualidade dentro de cada grupo.
+    grupos = {}
+    for o in sorted(novas, key=pontos, reverse=True):
+        grupos.setdefault(categoria(o), []).append(o)
+    resultado = []
+    while grupos and len(resultado) < quantos:
+        ordem = sorted(grupos, key=lambda cat: pontos(grupos[cat][0]), reverse=True)
+        for cat in ordem:
+            if len(resultado) >= quantos:
+                break
+            resultado.append(grupos[cat].pop(0))
+            if not grupos[cat]:
+                del grupos[cat]
+    return resultado
 
 
 def marcar_usados(itens: list[dict]):
@@ -213,8 +257,8 @@ def escrever_roteiro(itens: list[dict], tema: dict) -> dict:
         "titulo": random.choice(titulos),
         "gancho": random.choice(ganchos),
         "itens": falas,
-        "fechamento": random.choice(["Os links estão na descrição. E tem muito mais oferta no site e no nosso canal do Telegram!",
-                                     "Corre que o preço pode mudar! Links na descrição, e mais ofertas no site e no Telegram."]),
+        "fechamento": random.choice(["Confira mais ofertas no nosso site e no Telegram Ofertas Incríveis!",
+                                     "Os preços podem mudar! Confira as ofertas no nosso site e no Telegram."]),
         "hashtags": ["#achadinhos", "#shopee", "#ofertas", "#promoção"],
     }
 
@@ -433,7 +477,8 @@ def descricao(rot: dict, itens: list[dict], tema: dict) -> str:
             "",
         ]
     linhas += [
-        f"🌐 Todas as ofertas do dia: http://{SITE}",
+        f"🌐 Todas as ofertas do dia: https://{SITE}",
+        f"🛍️ Vitrine de ofertas: {VITRINE}",
         f"📲 Receba as promoções no Telegram: {TELEGRAM}",
         "",
         "Preços e estoque podem mudar a qualquer momento. Os links acima são de afiliado: comprando por eles, "
@@ -535,7 +580,7 @@ def main():
         cartao_produto(o, i, it.get("nome_curto") or o["nome"], tema, c, fotos[str(o["id"])])
         cartoes.append(c)
     fim = pasta / "cfim.jpg"
-    cartao_texto("Links na descrição", "Mais ofertas todo dia", tema, fim, rodape=f"{SITE}\nTelegram: @vendasarima")
+    cartao_texto("Confira as ofertas", "Mais ofertas todo dia", tema, fim, rodape=f"{SITE}\nTelegram: @vendasarima")
     cartoes.append(fim)
 
     print("🎬 Montando o vídeo...")
