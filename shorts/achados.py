@@ -54,6 +54,10 @@ def salvar_token(refresh: str):
 
 
 def carregar_token() -> str:
+    if config.YT_REFRESH_TOKEN:
+        return config.YT_REFRESH_TOKEN
+    if "--teste-privado" in sys.argv:
+        raise RuntimeError("Cadastre YT_REFRESH_TOKEN nos secrets antes do teste privado.")
     if not TOKEN.exists():
         raise RuntimeError("NEXVENDAS não conectado ainda (falta rodar o 'Conectar NEXVENDAS').")
     try:
@@ -452,6 +456,17 @@ def publicar(arquivo: Path, rot: dict, texto: str) -> str:
                        scopes=["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"])
     cred.refresh(Request())
     yt = build("youtube", "v3", credentials=cred, cache_discovery=False)
+    if "--teste-privado" in sys.argv:
+        config.YT_PRIVACIDADE = "private"
+        canais = yt.channels().list(part="id,snippet", mine=True).execute().get("items", [])
+        esperado = config._env("YT_CHANNEL_ID", "").strip()
+        if len(canais) != 1:
+            raise RuntimeError("Não foi possível identificar um único canal autorizado. Nenhum vídeo foi enviado.")
+        canal = canais[0]
+        titulo = canal.get("snippet", {}).get("title", "").strip()
+        if (esperado and canal.get("id") != esperado) or (not esperado and titulo.casefold() != "nexvendas"):
+            raise RuntimeError("O canal autorizado não corresponde ao NEXVENDAS. Nenhum vídeo foi enviado.")
+        print(f"Canal validado: {titulo}")
     tags = [h.lstrip("#") for h in rot.get("hashtags", [])] + ["achadinhos", "ofertas", "shopee", "promoção"]
     corpo = {
         "snippet": {"title": rot["titulo"][:100], "description": texto, "tags": list(dict.fromkeys(tags))[:15],
@@ -472,6 +487,8 @@ def publicar(arquivo: Path, rot: dict, texto: str) -> str:
     try:
         resp = enviar(corpo, partes)
     except HttpError as e:
+        if "--teste-privado" in sys.argv:
+            raise RuntimeError(f"YouTube recusou o envio privado (HTTP {e.resp.status}). Não haverá nova tentativa automática.") from None
         print(f"   (YouTube recusou um campo extra, enviando sem ele: {str(e)[:160]})")
         corpo.pop("paidProductPlacementDetails", None)
         corpo["status"].pop("containsSyntheticMedia", None)
@@ -504,6 +521,8 @@ def main():
             break
     if len(itens) < 2:
         print("::notice title=NEXVENDAS::Ainda não há ofertas novas suficientes (mínimo 2). Tento na próxima.")
+        if "--teste-privado" in sys.argv or "--sem-publicar" in sys.argv:
+            raise RuntimeError("Teste sem vídeo: mínimo de duas ofertas com imagens.")
         return
     print("   Produtos: " + " | ".join(o["nome"][:40] for o in itens))
 
@@ -538,6 +557,8 @@ def main():
     url = ""
     if publicar_agora:
         url = publicar(final, rot, texto)
+        if "--teste-privado" in sys.argv:
+            return
         marcar_usados(itens)
         hist = _ler_json(HISTORICO, [])
         hist.append({"data": f"{dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))):%Y-%m-%d %H:%M}", "titulo": rot["titulo"],
