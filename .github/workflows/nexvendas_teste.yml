@@ -42,10 +42,10 @@ jobs:
         run: pip install -r requirements.txt
       - name: Gerar e testar Short
         env:
-          YT_CLIENT_ID: ${{ inputs.publicar && secrets.YT_CLIENT_ID || '' }}
-          YT_CLIENT_SECRET: ${{ inputs.publicar && secrets.YT_CLIENT_SECRET || '' }}
-          YT_REFRESH_TOKEN: ${{ inputs.publicar && secrets.YT_REFRESH_TOKEN || '' }}
-          YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
+          YT_CLIENT_ID: ${{ inputs.publicar && secrets.NEXVENDAS_TEST_CLIENT_ID || '' }}
+          YT_CLIENT_SECRET: ${{ inputs.publicar && secrets.NEXVENDAS_TEST_CLIENT_SECRET || '' }}
+          YT_REFRESH_TOKEN: ${{ inputs.publicar && secrets.NEXVENDAS_TEST_REFRESH_TOKEN || '' }}
+          YT_CHANNEL_ID: ${{ vars.NEXVENDAS_TEST_CHANNEL_ID }}
           YT_PRIVACIDADE: private
           PUBLICAR: ${{ inputs.publicar }}
         run: |
