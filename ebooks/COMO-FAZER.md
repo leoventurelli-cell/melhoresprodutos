@@ -7,11 +7,11 @@
 | Meu primeiro robô de trading: da ideia no papel ao MetaTrader 5 | 29,90 | robo2.html | https://pay.kiwify.com.br/8s0TyAd |
 
 ## Fila de temas (marcar com x quando publicado)
-- [ ] Beleza: rotina de pele simples e barata
-- [ ] Fitness: treino em casa para quem está começando
 - [ ] Emagrecimento: comer melhor sem dieta radical
-- [ ] Robôs, livro 3: quanto arriscar (tamanho da operação e limites de perda)
+- [ ] Fitness: treino em casa para quem está começando
 - [ ] Saúde: dormir melhor
+- [ ] Beleza: rotina de pele simples e barata
+- [ ] Robôs, livro 3: quanto arriscar (tamanho da operação e limites de perda)
 - [ ] Compras: como comprar pela internet sem cair em golpe
 
 ## Padrão
