@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 2400">
+<rect width="1600" height="2400" fill="#a31515"/><path d="M0 1560h1600v840H0z" fill="#1a1a1c"/><path d="M0 1560h1600v26H0z" fill="#fff"/>
+<g stroke="#c23a3a" stroke-width="4"><path d="M0 960h1600M0 1160h1600M0 1360h1600M200 860v700M500 860v700M800 860v700M1100 860v700M1400 860v700"/></g>
+<path d="M60 1440L260 1330 420 1380 560 1200 700 1290" stroke="#fff" stroke-width="16" fill="none" opacity=".85"/><path d="M1060 1100l140 110 120-60 220 270" stroke="#fff" stroke-width="16" fill="none" opacity=".85"/>
+<text fill="#fff" font-family="Archivo Black,Arial Black,sans-serif" font-size="196" x="100" y="330">Robô de</text><text fill="#fff" font-family="Archivo Black,Arial Black,sans-serif" font-size="196" x="100" y="530">trading</text>
+<text fill="#fff" font-family="Archivo,Inter,Arial,sans-serif" font-weight="700" font-size="76" x="106" y="672">Como testar antes de</text><text fill="#fff" font-family="Archivo,Inter,Arial,sans-serif" font-weight="700" font-size="76" x="106" y="766">arriscar seu dinheiro</text>
+<ellipse cx="800" cy="1990" rx="430" ry="36" fill="#000" opacity=".5"/>
+<path d="M780 930h40v90h-40z" fill="#1a1a1c"/><circle cx="800" cy="916" r="38" fill="#fff"/>
+<rect x="560" y="1010" width="480" height="370" rx="80" fill="#f4f4f2"/><path d="M900 1010h60q80 0 80 80v210q0 80-80 80h-60z" fill="#d3d3cf"/>
+<rect x="620" y="1090" width="360" height="190" rx="60" fill="#1a1a1c"/><circle cx="715" cy="1182" r="38" fill="#ffd23f"/><circle cx="885" cy="1182" r="38" fill="#ffd23f"/><path d="M740 1326h120" stroke="#1a1a1c" stroke-width="16" stroke-linecap="round"/>
+<path d="M520 1130h40v120h-40zM1040 1130h40v120h-40z" fill="#8a8a86"/><path d="M730 1380h140v60H730z" fill="#8a8a86"/>
+<rect x="500" y="1430" width="600" height="440" rx="70" fill="#f4f4f2"/><path d="M930 1430h100q70 0 70 70v300q0 70-70 70H930z" fill="#d3d3cf"/>
+<path d="M500 1510q-150 30-150 200M1100 1510q150 30 150 200" stroke="#8a8a86" stroke-width="64" fill="none" stroke-linecap="round"/>
+<path d="M600 1870h130v110H600zM870 1870h130v110H870z" fill="#8a8a86"/>
+<g transform="rotate(-9 800 1650)"><rect x="555" y="1555" width="490" height="190" rx="18" fill="#fff" stroke="#a31515" stroke-width="16"/><text x="800" y="1677" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="76" fill="#a31515">EM TESTE</text></g>
+<text fill="#fff" font-family="Archivo Black,Arial Black,sans-serif" font-size="72" x="100" y="2190">Leonardo Venturelli</text><text fill="#ffd23f" font-family="Archivo,Inter,Arial,sans-serif" font-weight="700" font-size="50" x="102" y="2268">Target Go</text>
+</svg>
