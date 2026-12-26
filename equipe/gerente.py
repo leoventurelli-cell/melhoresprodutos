@@ -23,7 +23,7 @@ def relatorio(c, hoje):
     else:
         dica = "Os números estão andando. Compare os cliques com as vendas no painel de afiliado da Shopee."
     tab = "\n".join(f"| {n} | {a[k]} | {b[k]} |" for k, n in NOMES)
-    return (f"@{DONO}, este é o resumo dos últimos 7 dias.\n\n| O que aconteceu | Esta semana | Semana anterior |\n|---|---|---|\n{tab}\n\n"
+    return (f"@{DONO}, aqui é a Gabi, sua gerente robô. Este é o resumo dos últimos 7 dias.\n\n| O que aconteceu | Esta semana | Semana anterior |\n|---|---|---|\n{tab}\n\n"
             f"**O que eu faria:** {dica}\n\nCada pessoa conta uma vez por visita. As vendas e a comissão aparecem só no painel da Shopee.")
 
 

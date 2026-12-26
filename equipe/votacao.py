@@ -14,7 +14,7 @@ from enviar_telegram import DESTINO, api  # noqa: E402
 def montar(tema, itens):
     pergunta = f"{tema['titulo']} até R$ {tema['max']}: qual vale mais a pena?"
     opcoes = [f"{i}. {curto(o['nome'], 70)}: {brl(o['preco'])}" for i, o in enumerate(itens, 1)]
-    legenda = pergunta + "\n\n" + "\n".join(opcoes) + "\n\nVote na enquete logo abaixo 👇\nLinks de afiliado: podemos receber comissão, sem custo extra para você. Preços podem mudar."
+    legenda = "🗳️ Oi, aqui é a Bia, o robô das votações!\n\n" + pergunta + "\n\n" + "\n".join(opcoes) + "\n\nVote na enquete logo abaixo 👇\nLinks de afiliado: podemos receber comissão, sem custo extra para você. Preços podem mudar."
     teclado = {"inline_keyboard": [[{"text": f"🛒 {i}", "url": o["link"]} for i, o in enumerate(itens, 1)],
                                    [{"text": "💬 Pedir opinião da família", "url": link_votacao("Qual vale mais a pena?", itens)}]]}
     return pergunta, opcoes, legenda, teclado
