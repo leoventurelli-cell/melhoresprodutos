@@ -28,7 +28,7 @@ def texto(d, xy, frase, tam, largura, cor, max_linhas=4):
     """Escreve quebrando linhas e diminui a letra ate caber. Devolve o y final."""
     while True:
         f, linhas, atual = ImageFont.truetype(FONTE, tam), [], ""
-        for p in frase.split():
+        for p in frase.replace("R$ ", "R$\u00a0").split(" "):
             t = f"{atual} {p}".strip()
             if d.textlength(t, font=f) <= largura:
                 atual = t
