@@ -1,11 +1,12 @@
 name: Equipe de vendas
 
-# Vitrinista + Mensageiro: todo dia 06h40 | Votacao no Telegram: todo dia 20h10 | Gerente: segunda 08h20 (Brasilia)
+# Vitrinista + Mensageiro: todo dia 06h40 | Votacao no Telegram: todo dia 20h10 | Relatorio do dia: 22h40 | Gerente: segunda 08h20 (Brasilia)
 on:
   schedule:
     - cron: "40 9 * * *"
     - cron: "10 23 * * *"
     - cron: "20 11 * * 1"
+    - cron: "40 1 * * *"
   push:
     branches: [main]
     paths: ["equipe/ligar.txt"]
@@ -14,12 +15,13 @@ on:
       quem:
         description: "Quem deve trabalhar agora?"
         type: choice
-        options: [vitrinista, votacao, gerente]
+        options: [vitrinista, votacao, gerente, diario]
         default: vitrinista
 
 permissions:
   contents: write
   issues: write
+  actions: read
 
 jobs:
   vitrinista:
@@ -66,3 +68,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python equipe/gerente.py
+
+  diario:
+    if: github.event.schedule == '40 1 * * *' || inputs.quem == 'diario'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Relatorio do dia
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python equipe/gerente.py diario
