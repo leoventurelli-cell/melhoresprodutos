@@ -64,7 +64,7 @@ jobs:
               "🔥 TOP 3 ACHADINHOS DA SHOPEE!\n\n"
               "Confira as ofertas selecionadas pelo NEXVENDAS no nosso Short de hoje!\n\n"
               f"🎬 https://youtube.com/shorts/{video}\n\n"
-              "🛒 Mais ofertas: http://melhoresprodutos.duckdns.org\n\n"
+              "🛒 Mais ofertas: http://thebestprodutos10.com.br\n\n"
               "Conteúdo com links de afiliado."
           )
           result = api("sendMessage", {"chat_id": chat["id"], "text": msg, "link_preview_options": {"is_disabled": False}})

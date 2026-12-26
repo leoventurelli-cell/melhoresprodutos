@@ -32,7 +32,7 @@ OFERTAS_API = config._env(
     "OFERTAS_API",
     "https://script.google.com/macros/s/AKfycbwTTnXCRu8VaoSuJxq6G-Ifa3bgDXGcH6FZKzJbVlKfN_vyoXl6cxQwI0p6nPKIMD_KjQ/exec",
 )
-SITE = config._env("SITE_OFERTAS", "melhoresprodutos.duckdns.org")
+SITE = config._env("SITE_OFERTAS", "thebestprodutos10.com.br")
 TELEGRAM = "https://t.me/vendasarima"
 VITRINE = "https://ofertas-incriveis-vitrine.leo-venturelli.chatgpt.site"
 CANAL_NOME = "NEXVENDAS"

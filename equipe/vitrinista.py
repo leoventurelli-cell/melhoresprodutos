@@ -77,7 +77,7 @@ def indice(feitos):
 
 
 def sitemap(estado, por_slug):
-    urls = [(f"{SITE}/", None), (f"{SITE}/ajuda.html", None), (f"{SITE}/guia/", str(HOJE))] + \
+    urls = [(f"{SITE}/", None), (f"{SITE}/ajuda.html", None), (f"{SITE}/robo.html", None), (f"{SITE}/guia/", str(HOJE))] + \
            [(f"{SITE}/guia/{s}.html", d["atualizada"]) for s, d in estado.items() if s in por_slug]
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{u}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>\n" for u, d in urls) + "</urlset>\n", encoding="utf-8")
