@@ -40,7 +40,8 @@ def produtos(tema):
             continue
         if not re.fullmatch(r"https://cf\.shopee\.com\.br/file/[\w.-]+", o.get("img") or ""):
             continue
-        if not any(norm(x) in n for x in tema["exige"]) or any(norm(x) in n for x in tema["tira"] if x):
+        # o assunto precisa estar no comeco do nome: "Canudo para garrafa" nao e garrafa
+        if not any(norm(x) in n[:38] for x in tema["exige"]) or "nao inclu" in n or any(norm(x) in n for x in tema["tira"] if x):
             continue
         if n[:28] in nomes:
             continue
