@@ -112,8 +112,11 @@ def main():
             continue
         itens.append((d["criada"], titulo, f"{SITE}/guia/{slug}.html", "Produtos bem avaliados, com nota, vendas e preço. Os links do site são de afiliado.", slug))
     itens.sort(key=lambda i: i[0], reverse=True)
-    x = "".join(f"""<item><title>{e(t)}</title><link>{u}</link><guid isPermaLink="true">{u}</guid><description>{e(ds)}</description><pubDate>{format_datetime(dt.datetime.fromisoformat(dia + 'T12:00:00+00:00'))}</pubDate><enclosure url="{SITE}/pinos/{n}.jpg" type="image/jpeg" length="{(PINOS / (n + '.jpg')).stat().st_size}"/></item>\n""" for dia, t, u, ds, n in itens[:60])
-    (RAIZ / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Ofertas Incríveis</title><link>{SITE}/</link><description>Guias de compra e e-books</description><language>pt-br</language>\n{x}</channel></rss>\n', encoding="utf-8")
+    livros = [i for i in itens if "/guia/" not in i[2]]
+    guias = [i for i in itens if "/guia/" in i[2]]
+    for arq, nome, lista in (("feed.xml", "Ofertas Incríveis: guias de compra", guias), ("feed-ebooks.xml", "Ofertas Incríveis: e-books", livros)):
+        x = "".join(f"""<item><title>{e(t)}</title><link>{u}</link><guid isPermaLink="true">{u}</guid><description>{e(ds)}</description><pubDate>{format_datetime(dt.datetime.fromisoformat(dia + 'T12:00:00+00:00'))}</pubDate><enclosure url="{SITE}/pinos/{n}.jpg" type="image/jpeg" length="{(PINOS / (n + '.jpg')).stat().st_size}"/></item>\n""" for dia, t, u, ds, n in lista[:60])
+        (RAIZ / arq).write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>{nome}</title><link>{SITE}/</link><description>{nome}</description><language>pt-br</language>\n{x}</channel></rss>\n', encoding="utf-8")
     print(len(itens), "itens no feed")
 
 

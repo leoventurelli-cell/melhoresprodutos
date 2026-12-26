@@ -40,7 +40,7 @@ jobs:
         run: |
           git config user.name "equipe-bot"
           git config user.email "equipe-bot@users.noreply.github.com"
-          git add guia sitemap.xml equipe/estado.json ./*.txt pinos feed.xml
+          git add guia sitemap.xml equipe/estado.json ./*.txt pinos feed.xml feed-ebooks.xml
           git diff --cached --quiet || (git commit -m "Vitrinista: guias atualizados" && git pull --rebase && git push)
       - name: Avisar os buscadores
         continue-on-error: true
