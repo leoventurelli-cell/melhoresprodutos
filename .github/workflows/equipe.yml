@@ -30,14 +30,17 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests
+      - run: pip install -q requests pillow
       - name: Criar e atualizar guias
         run: python equipe/vitrinista.py
+      - name: Imagens para o Pinterest
+        continue-on-error: true
+        run: python equipe/pinos.py
       - name: Publicar no site
         run: |
           git config user.name "equipe-bot"
           git config user.email "equipe-bot@users.noreply.github.com"
-          git add guia sitemap.xml equipe/estado.json ./*.txt
+          git add guia sitemap.xml equipe/estado.json ./*.txt pinos feed.xml
           git diff --cached --quiet || (git commit -m "Vitrinista: guias atualizados" && git pull --rebase && git push)
       - name: Avisar os buscadores
         continue-on-error: true

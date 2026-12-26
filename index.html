@@ -77,7 +77,7 @@ h1,h2{font-family:"Archivo Black",Archivo,sans-serif;line-height:1.05;margin:0;f
   <svg class="guirlanda" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q150 30 300 4 T600 4 T900 4 T1200 4" fill="none" stroke="#0f5132" stroke-width="7"/><g id="bolas"></g></svg>
   <span class="selo" id="selo" aria-hidden="true"></span>
   <div class="w">
-    <div class="top"><span>Ofertas Incríveis</span><nav><a class="ghost" href="#ofertas">Ofertas de hoje</a><a class="ghost" href="/guia/">Guias</a><a class="ghost" href="/robo.html">E-books</a><a href="https://t.me/vendasarima">Entrar no Telegram</a></nav></div>
+    <div class="top"><span>Ofertas Incríveis</span><nav><a class="ghost" href="#ofertas">Ofertas de hoje</a><a class="ghost" href="/guia/">Guias</a><a class="ghost" href="#ebooks">E-books</a><a href="https://t.me/vendasarima">Entrar no Telegram</a></nav></div>
     <div class="hg">
       <div>
         <h1 id="titulo">Achadinhos com desconto de verdade, todo dia.</h1>
@@ -132,7 +132,24 @@ h1,h2{font-family:"Archivo Black",Archivo,sans-serif;line-height:1.05;margin:0;f
 </section>
 
 <style>
-.how{padding:64px 0;background:var(--soft)}
+.livros{padding:64px 0;background:var(--soft)}.livros h2{font-size:clamp(30px,4.4vw,46px);margin-bottom:10px}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;margin-top:24px}
+.lv a{background:var(--card);border-radius:22px;padding:20px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;color:inherit;text-decoration:none}
+.lv img{width:120px;height:auto;border-radius:6px;display:block}.lv b{font-family:"Archivo Black";font-weight:400;font-size:21px;line-height:1.15;display:block}.lv span{display:block;color:var(--mut);margin:8px 0}.lv i{font-style:normal;font-weight:700}
+</style>
+<section class="livros" id="ebooks">
+  <div class="w">
+    <h2>Nossos e-books</h2>
+    <p class="sub">Guias diretos, em português simples, para baixar e usar no mesmo dia.</p>
+    <div class="lv">
+      <a href="/robo.html"><img src="/robo.png" alt="Capa do e-book Robô de trading" width="120" height="180" loading="lazy"><div><b>Seu robô passa no teste?</b><span>Teste um robô de trading antes de arriscar dinheiro.</span><i>R$ 19,90 →</i></div></a>
+      <a href="/robo2.html"><img src="/robo2.png" alt="Capa do e-book Meu primeiro robô" width="120" height="180" loading="lazy"><div><b>Monte o seu primeiro robô</b><span>Peça por peça, mesmo sem saber programar.</span><i>R$ 29,90 →</i></div></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.how{padding:64px 0;background:transparent}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px}
 .st{background:var(--card);border-radius:22px;padding:24px}
 .nn{width:48px;height:48px;border-radius:50%;background:var(--hot);color:#fff;display:grid;place-items:center;font-family:"Archivo Black";font-size:20px;margin-bottom:14px}

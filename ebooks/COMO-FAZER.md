@@ -20,6 +20,8 @@
 - Imagem da Kiwify: 1200x1000, fundo amarelo #ffd23f, capa à direita e frase curta à esquerda.
 - Página de venda: copiar robo2.html, trocar textos, capa, cor (--red) e link; incluir no sitemap (sitemap.xml e equipe/vitrinista.py).
 
+- Depois de aprovado: incluir o livro na seção "Nossos e-books" do index.html e na lista LIVROS de equipe/pinos.py (Pinterest).
+
 ## Kiwify (navegador embutido)
 1. Produtos > Criar produto > pagamento único, área de membros da Kiwify, nova área. Preencher nome, descrição (100 a 500 letras), página de vendas e preço.
 2. Geral: categoria e imagem. Salvar.
