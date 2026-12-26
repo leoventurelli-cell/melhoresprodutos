@@ -257,8 +257,8 @@ def escrever_roteiro(itens: list[dict], tema: dict) -> dict:
         "titulo": random.choice(titulos),
         "gancho": random.choice(ganchos),
         "itens": falas,
-        "fechamento": random.choice(["Confira mais ofertas no nosso site e no Telegram Ofertas Incríveis!",
-                                     "Os preços podem mudar! Confira as ofertas no nosso site e no Telegram."]),
+        "fechamento": random.choice(["Qual deles você escolheria? Comenta o número! E procura Ofertas Incríveis no Telegram.",
+                                     "Ficou em dúvida? Vota nos comentários! Os links estão no Telegram Ofertas Incríveis."]),
         "hashtags": ["#achadinhos", "#shopee", "#ofertas", "#promoção"],
     }
 
@@ -477,7 +477,8 @@ def descricao(rot: dict, itens: list[dict], tema: dict) -> str:
             "",
         ]
     linhas += [
-        f"🌐 Todas as ofertas do dia: https://{SITE}",
+        f"💬 Em dúvida entre dois? Monte a votação e deixe a família escolher: http://{SITE}/ajuda.html",
+        f"🌐 Todas as ofertas do dia: http://{SITE}",
         f"🛍️ Vitrine de ofertas: {VITRINE}",
         f"📲 Receba as promoções no Telegram: {TELEGRAM}",
         "",
@@ -580,7 +581,7 @@ def main():
         cartao_produto(o, i, it.get("nome_curto") or o["nome"], tema, c, fotos[str(o["id"])])
         cartoes.append(c)
     fim = pasta / "cfim.jpg"
-    cartao_texto("Confira as ofertas", "Mais ofertas todo dia", tema, fim, rodape=f"{SITE}\nTelegram: @vendasarima")
+    cartao_texto("Qual você escolhe?", "Comente o número", tema, fim, rodape=f"{SITE}\nTelegram: @vendasarima")
     cartoes.append(fim)
 
     print("🎬 Montando o vídeo...")

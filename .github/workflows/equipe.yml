@@ -1,0 +1,68 @@
+name: Equipe de vendas
+
+# Vitrinista + Mensageiro: todo dia 06h40 | Votacao no Telegram: todo dia 20h10 | Gerente: segunda 08h20 (Brasilia)
+on:
+  schedule:
+    - cron: "40 9 * * *"
+    - cron: "10 23 * * *"
+    - cron: "20 11 * * 1"
+  push:
+    branches: [main]
+    paths: ["equipe/ligar.txt"]
+  workflow_dispatch:
+    inputs:
+      quem:
+        description: "Quem deve trabalhar agora?"
+        type: choice
+        options: [vitrinista, votacao, gerente]
+        default: vitrinista
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  vitrinista:
+    if: github.event.schedule == '40 9 * * *' || github.event_name == 'push' || inputs.quem == 'vitrinista'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Criar e atualizar guias
+        run: python equipe/vitrinista.py
+      - name: Publicar no site
+        run: |
+          git config user.name "equipe-bot"
+          git config user.email "equipe-bot@users.noreply.github.com"
+          git add guia sitemap.xml equipe/estado.json ./*.txt
+          git diff --cached --quiet || (git commit -m "Vitrinista: guias atualizados" && git pull --rebase && git push)
+      - name: Avisar os buscadores
+        continue-on-error: true
+        run: |
+          sleep 120
+          python equipe/vitrinista.py avisar
+
+  votacao:
+    if: github.event.schedule == '10 23 * * *' || inputs.quem == 'votacao'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Votacao do dia no Telegram
+        env:
+          BOT_TOKEN: ${{ secrets.NEXVENDAS_TELEGRAM_BOT_TOKEN }}
+        run: python equipe/votacao.py
+
+  gerente:
+    if: github.event.schedule == '20 11 * * 1' || inputs.quem == 'gerente'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Resumo da semana
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python equipe/gerente.py

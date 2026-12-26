@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 import requests
 
 VITRINE = "https://ofertas-incriveis-vitrine.leo-venturelli.chatgpt.site"
-SITE = "https://melhoresprodutos.duckdns.org"
+SITE = "http://melhoresprodutos.duckdns.org"  # sem https: o endereco nao tem certificado
 DESTINO = "@vendasarima"
 
 def api(token, metodo, payload, arquivo=None):
@@ -47,6 +47,7 @@ def conteudo(dados):
         botoes.append([{"text": f"🛒 Produto {i} — {nome[:32]}", "url": link}])
     linhas += ["", "Preços e estoque podem mudar. Links de afiliado; podemos receber comissão sem custo extra para você."]
     botoes += [[{"text": "🛍️ Vitrine de ofertas", "url": VITRINE}, {"text": "🌐 Site", "url": SITE}],
+               [{"text": "💬 Em dúvida? Peça opinião da família", "url": SITE + "/ajuda.html"}],
                [{"text": "▶️ Assistir no YouTube", "url": url}]]
     return "\n".join(linhas), {"inline_keyboard": botoes}
 

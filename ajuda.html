@@ -194,12 +194,12 @@ const manda=onde=>{
   document.querySelector('.phone').scrollIntoView({behavior:'smooth',block:'center'})};
 $('env').onclick=()=>manda('z');$('envT').onclick=()=>manda('t');
 
-const v=new URLSearchParams(location.search).get('v');
-if(v){try{const [q,ps]=abre(v);const l=ps.slice(0,3).map((a,i)=>({id:String(i),nome:String(a[0]).slice(0,80),preco:+a[1]||0,nota:+a[2]||0,link:'https://s.shopee.com.br/'+a[3],img:a[4]?'https://cf.shopee.com.br/file/'+a[4]:''})).filter(p=>okLink(p.link));
-  if(l.length>1){sel=l;$('q').value=String(q).slice(0,70);modoVoto=true;document.body.classList.add('voto');$('tit').textContent='Pediram a sua opinião.'}}catch(e){}}
+const par=new URLSearchParams(location.search),v=par.get('v')||par.get('m'),pronta=!par.get('v')&&!!v;
+if(v){try{const [q,ps]=abre(v);const l=ps.slice(0,3).map((a,i)=>({id:'l'+a[3],nome:String(a[0]).slice(0,80),preco:+a[1]||0,nota:+a[2]||0,link:'https://s.shopee.com.br/'+a[3],img:a[4]?'https://cf.shopee.com.br/file/'+a[4]:''})).filter(p=>okLink(p.link));
+  if(l.length>1){sel=l;$('q').value=String(q).slice(0,70);if(!pronta){modoVoto=true;document.body.classList.add('voto');$('tit').textContent='Pediram a sua opinião.'}}}catch(e){}}
 if(LIVE)$('demo').hidden=true;
 tudo();
-if(LIVE&&!modoVoto){sel=[];P=[];$('cap').textContent='O que seus amigos vão ver';tela();lista();$('list').innerHTML='';$('res').textContent='Carregando ofertas…';fetch(API).then(r=>r.json()).then(d=>{const n=arruma(d.ofertas);if(n.length>1&&!pedido){P=n;tudo();$('res').textContent='Ofertas de hoje. Busque para ver outros produtos.'}}).catch(()=>{})}
+if(LIVE&&!modoVoto){if(!pronta)sel=[];P=[];$('cap').textContent='O que seus amigos vão ver';tela();lista();if(!sel.length)$('list').innerHTML='';$('res').textContent='Carregando ofertas…';fetch(API).then(r=>r.json()).then(d=>{const n=arruma(d.ofertas);if(n.length>1&&!pedido){P=n;tudo();$('res').textContent='Ofertas de hoje. Busque para ver outros produtos.'}}).catch(()=>{})}
 if(LIVE)ev('abriu');
 const hot=window.claude?.hot;hot?.snapshot(()=>({q:$('q').value,b:$('busca').value,m:$('max').value,s:sel.map(p=>p.id)}));
 hot?.ready?.(d=>{if(d?.s&&!modoVoto){$('q').value=d.q;$('busca').value=d.b;$('max').value=d.m;sel=d.s.map(i=>P.find(p=>p.id===i)).filter(Boolean);tudo()}});
