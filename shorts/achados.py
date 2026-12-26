@@ -93,18 +93,22 @@ def tema_do_dia(hoje: dt.date) -> dict:
     bf = nov1 + dt.timedelta(days=(3 - nov1.weekday()) % 7 + 22)
     td = dt.timedelta
     temas = [
-        (dt.date(a, 12, 1), dt.date(a, 12, 26), "Natal", "#c8102e", "#0f5132", "presentes de Natal"),
-        (dt.date(a, 12, 27), dt.date(a, 12, 31), "Ano Novo", "#3b2a8a", "#1b1340", "achados para o Ano Novo"),
+        (dt.date(a, 12, 1), dt.date(a, 12, 25), "Natal", "#c8102e", "#0f5132", "presentes de Natal"),
+        (dt.date(a, 12, 26), dt.date(a, 12, 31), "Ano Novo", "#3b2a8a", "#1b1340", "achados para o Ano Novo"),
         (dt.date(a, 1, 1), dt.date(a, 1, 2), "Ano Novo", "#3b2a8a", "#1b1340", "achados para o Ano Novo"),
+        (dt.date(a, 1, 3), dt.date(a, 1, 14), "Verão", "#00798c", "#04323a", "achados de verão"),
         (dt.date(a, 1, 15), dt.date(a, 2, 10), "Volta às aulas", "#0b5fa5", "#082f52", "achados de volta às aulas"),
         (carn - td(10), carn + td(1), "Carnaval", "#7b1fa2", "#3c0f50", "achados de Carnaval"),
+        (dt.date(a, 3, 1), dt.date(a, 3, 9), "Dia da Mulher", "#6a1b9a", "#2f0a47", "presentes para o Dia da Mulher"),
         (dt.date(a, 3, 10), dt.date(a, 3, 16), "Dia do Consumidor", "#00897b", "#00332c", "ofertas do Dia do Consumidor"),
         (p - td(14), p, "Páscoa", "#6a3fb0", "#2e1a52", "achados de Páscoa"),
         (domingo(5, 2) - td(14), domingo(5, 2), "Dia das Mães", "#d81b60", "#4a0b27", "presentes para o Dia das Mães"),
         (dt.date(a, 6, 1), dt.date(a, 6, 12), "Dia dos Namorados", "#b71c1c", "#3e0000", "presentes de Dia dos Namorados"),
         (dt.date(a, 6, 13), dt.date(a, 6, 30), "Festa Junina", "#e65100", "#5d4037", "achados juninos"),
+        (dt.date(a, 7, 1), dt.date(a, 7, 25), "Inverno", "#123a63", "#08192b", "achados para o frio"),
         (domingo(8, 2) - td(14), domingo(8, 2), "Dia dos Pais", "#0d47a1", "#06204a", "presentes para o Dia dos Pais"),
         (dt.date(a, 10, 1), dt.date(a, 10, 12), "Dia das Crianças", "#6200ea", "#24005a", "presentes de Dia das Crianças"),
+        (dt.date(a, 10, 18), dt.date(a, 10, 31), "Halloween", "#4a1c5e", "#140a1e", "achados de Halloween"),
         (dt.date(a, 11, 8), dt.date(a, 11, 11), "11.11", "#d84315", "#3e1408", "ofertas do 11.11"),
         (bf - td(7), bf + td(3), "Black Friday", "#1d1210", "#000000", "ofertas de Black Friday"),
     ]
