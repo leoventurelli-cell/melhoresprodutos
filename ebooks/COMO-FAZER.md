@@ -4,15 +4,22 @@
 | Livro | Preço | Página | Checkout |
 |---|---|---|---|
 | Robô de trading: como testar antes de arriscar seu dinheiro | 19,90 | robo.html | https://pay.kiwify.com.br/qTHDASN |
-| Meu primeiro robô de trading: da ideia no papel ao MetaTrader 5 | 29,90 | robo2.html | https://pay.kiwify.com.br/8s0TyAd |
+| Meu primeiro robô de trading: da ideia no papel ao MetaTrader 5 | 29,90 | robo2.html | BLOQUEADO pela Kiwify em 27/12/2026: fora do site e do Pinterest |
 
 ## Fila de temas (marcar com x quando publicado)
 - [ ] Emagrecimento: comer melhor sem dieta radical
 - [ ] Fitness: treino em casa para quem está começando
 - [ ] Saúde: dormir melhor
 - [ ] Beleza: rotina de pele simples e barata
-- [ ] Robôs, livro 3: quanto arriscar (tamanho da operação e limites de perda)
 - [ ] Compras: como comprar pela internet sem cair em golpe
+
+## Regras da Kiwify (ler antes de escolher tema, titulo e texto)
+Politica: https://kiwify.com.br/politica-de-conteudo/ (conferir de novo a cada livro, porque muda). Proibido, entre outros:
+- day trade ou qualquer estrategia de compra e venda de curto prazo, mesmo educativa. NAO fazer mais livros de trading ou robos na Kiwify;
+- promessa de perda rapida de peso, de cura ou de enriquecimento; automedicacao ou tratamento sem comprovacao;
+- loterias e apostas; piramide; conteudo que leve o comprador para fora por link externo;
+- imagem, voz ou nome de menor de 18 anos; conteudo de baixa qualidade ou insuficiente.
+Se um produto for bloqueado, nao recadastrar com outro nome: falar com o suporte.
 
 ## Padrão
 - 18 a 25 páginas A4, português simples, tabelas, exercícios, plano com lista para marcar, perguntas, glossário e aviso.

@@ -19,8 +19,6 @@ SUN, INK, HOT = (255, 210, 63), (29, 18, 16), (217, 58, 13)
 LIVROS = [  # arquivo da pagina, capa, chamada, descricao, data
     ("robo.html", "robo.png", "Seu robô passa no teste?", "Robô de trading: como testar antes de arriscar seu dinheiro",
      "E-book em PDF que ensina a testar um robô de trading no MetaTrader 5, em conta demo. Conteúdo educativo, sem promessa de lucro.", "2026-12-26"),
-    ("robo2.html", "robo2.png", "Monte o seu robô do zero", "Meu primeiro robô de trading: da ideia no papel ao MetaTrader 5",
-     "E-book em PDF para montar um robô peça por peça, mesmo sem saber programar. Conteúdo educativo, sem promessa de lucro.", "2026-12-26"),
 ]
 
 
