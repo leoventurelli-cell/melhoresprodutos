@@ -3,6 +3,7 @@ import json
 import os
 import re
 import subprocess
+import time
 import unicodedata
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -12,6 +13,9 @@ import requests
 VITRINE = "https://ofertas-incriveis-vitrine.leo-venturelli.chatgpt.site"
 SITE = "https://thebestprodutos10.com.br"
 DESTINO = "@vendasarima"
+
+class FalhaDeConexao(RuntimeError):
+    """A conexão caiu: não dá para saber se a mensagem chegou."""
 
 def api(token, metodo, payload, arquivo=None):
     try:
@@ -26,10 +30,32 @@ def api(token, metodo, payload, arquivo=None):
         retorno = resposta.json()
     except (requests.RequestException, ValueError):
         # Nunca imprimir traceback/URL com token. Não repetir um envio incerto.
-        raise RuntimeError(f"Falha de comunicação com Telegram em {metodo}; sem nova tentativa automática.") from None
+        raise FalhaDeConexao(f"Falha de comunicação com Telegram em {metodo}.") from None
     if not retorno.get("ok"):
         raise RuntimeError(f"Telegram não confirmou {metodo}.")
     return retorno["result"]
+
+def ja_esta_no_canal(url):
+    """Procura o link do Short no canal público. Sem certeza, dá erro (melhor faltar do que repetir)."""
+    try:
+        pagina = requests.get("https://t.me/s/" + DESTINO.lstrip("@"), timeout=30)
+        pagina.raise_for_status()
+    except requests.RequestException:
+        raise RuntimeError("Não deu para conferir o canal; vídeo não reenviado para não repetir.") from None
+    if "tgme_widget_message_wrap" not in pagina.text:
+        raise RuntimeError("Não deu para conferir o canal; vídeo não reenviado para não repetir.")
+    return url.rsplit("/", 1)[-1] in pagina.text
+
+def enviar_video(token, payload, video, url, tentativas=3, espera=60):
+    for n in range(1, tentativas + 1):
+        try:
+            return api(token, "sendVideo", payload, arquivo=video)["message_id"]
+        except FalhaDeConexao:
+            print(f"A conexão com o Telegram caiu (tentativa {n} de {tentativas}). Conferindo o canal...")
+            time.sleep(espera)
+            if ja_esta_no_canal(url):
+                return "confirmada no canal"
+    raise RuntimeError("O Telegram não recebeu o vídeo depois de várias tentativas.")
 
 def conteudo(dados):
     url = dados["url"]
@@ -74,9 +100,9 @@ def enviar(pasta, token):
         video = reduzido
     if video.stat().st_size > 49_000_000:
         raise RuntimeError("MP4 acima do limite de envio.")
-    resultado = api(token, "sendVideo", {"chat_id": str(chat["id"]), "caption": legenda,
-                    "supports_streaming": "true", "reply_markup": json.dumps(teclado, ensure_ascii=False)}, arquivo=video)
-    print(f"::notice title=Telegram NEXVENDAS::MP4 enviado a Ofertas Incríveis. Mensagem {resultado['message_id']}.")
+    mensagem = enviar_video(token, {"chat_id": str(chat["id"]), "caption": legenda, "supports_streaming": "true",
+                                    "reply_markup": json.dumps(teclado, ensure_ascii=False)}, video, dado["url"])
+    print(f"::notice title=Telegram NEXVENDAS::MP4 enviado a Ofertas Incríveis. Mensagem {mensagem}.")
 
 def main():
     manifests = list((Path(__file__).parent / "saida").glob("achados_*/telegram.json"))
