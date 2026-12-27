@@ -43,10 +43,17 @@ def produtos(tema):
         # o assunto precisa estar no comeco do nome: "Canudo para garrafa" nao e garrafa
         if not any(norm(x) in n[:38] for x in tema["exige"]) or "nao inclu" in n or any(norm(x) in n for x in tema["tira"] if x):
             continue
+        # pacote de miudezas ("1000 pecas bolsa elastico") nao e o produto procurado
+        if re.match(r"\W*\d{2,}(\s*[/a-]\s*\d+)?\s*(pecas|pcs|pc|unidades|un)\b", n) or "scrunch" in n or "elastico de cabelo" in n:
+            continue
         if n[:28] in nomes:
             continue
         nomes.add(n[:28])
         bons.append(o)
+    # preco muito abaixo dos outros costuma ser acessorio, e nao o produto
+    if len(bons) >= 5:
+        meio = sorted(float(o["preco"]) for o in bons)[len(bons) // 2]
+        bons = [o for o in bons if float(o["preco"]) >= meio * 0.25]
     return sorted(bons, key=lambda o: -float(o.get("vendas") or 0))
 
 
