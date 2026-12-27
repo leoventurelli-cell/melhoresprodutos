@@ -100,6 +100,9 @@ def main():
     s = requests.Session()
     s.headers.update({"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "Accept": "application/vnd.github+json"})
     if "diario" in sys.argv:
+        # o GitHub as vezes atrasa: de madrugada ou de manha, o relatorio e do dia anterior
+        if dt.datetime.now(BRT).hour < 12:
+            hoje -= dt.timedelta(days=1)
         corpo = diario(trabalhos_de_hoje(s, hoje), chamar().get("ofertas", []), d["contadores"], hoje)
         abrir_aviso(s, "Relatório do dia", f"Relatório do dia {hoje:%d/%m}", corpo)
     else:
