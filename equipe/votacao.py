@@ -1,8 +1,11 @@
 """Vendedor do Telegram: uma votacao por dia no canal Ofertas Incriveis, com 3 produtos reais."""
 import datetime as dt
 import os
+import re
 import sys
 from pathlib import Path
+
+import requests
 
 from comum import brl, curto, link_votacao, produtos
 from temas import temas
@@ -20,7 +23,30 @@ def montar(tema, itens):
     return pergunta, opcoes, legenda, teclado
 
 
+BRT = dt.timezone(dt.timedelta(hours=-3))
+
+
+def ja_saiu_hoje():
+    """Olha o proprio canal: se a Bia ja postou hoje, os horarios reserva nao repetem."""
+    r = requests.get(f"https://t.me/s/{DESTINO.lstrip('@')}", timeout=30)
+    r.raise_for_status()
+    blocos = r.text.split("tgme_widget_message_wrap")[1:]
+    if not blocos:
+        raise SystemExit("Nao consegui conferir o canal; nada foi enviado para nao repetir.")
+    hoje = dt.datetime.now(BRT).date()
+    for b in blocos:
+        quando = re.search(r'<time[^>]*datetime="([^"]+)"', b)
+        if "a Bia, o rob" in b and quando and dt.datetime.fromisoformat(quando.group(1)).astimezone(BRT).date() == hoje:
+            return True
+    return False
+
+
 def main():
+    if "--teste" not in sys.argv:
+        if not 8 <= dt.datetime.now(BRT).hour < 23:
+            return print("Fora do horario de votacao.")
+        if ja_saiu_hoje():
+            return print("A votacao de hoje ja saiu.")
     lista = temas()
     dia = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date().toordinal()
     for k in range(4):

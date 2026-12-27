@@ -1,10 +1,14 @@
 name: Equipe de vendas
 
+# Horarios reserva: 08h27 (guias), 20h37 e 21h23 (votacao); o programa confere antes e nao repete.
 # Vitrinista + Mensageiro: todo dia 06h40 | Votacao no Telegram: todo dia 20h10 | Relatorio do dia: 22h40 | Gerente: segunda 08h20 (Brasilia)
 on:
   schedule:
     - cron: "40 9 * * *"
+    - cron: "27 11 * * *"
     - cron: "10 23 * * *"
+    - cron: "37 23 * * *"
+    - cron: "23 0 * * *"
     - cron: "20 11 * * 1"
     - cron: "40 1 * * *"
   push:
@@ -23,9 +27,12 @@ permissions:
   issues: write
   actions: read
 
+concurrency:
+  group: equipe-${{ github.event.schedule || inputs.quem || 'push' }}
+
 jobs:
   vitrinista:
-    if: github.event.schedule == '40 9 * * *' || github.event_name == 'push' || inputs.quem == 'vitrinista'
+    if: github.event.schedule == '40 9 * * *' || github.event.schedule == '27 11 * * *' || github.event_name == 'push' || inputs.quem == 'vitrinista'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -49,7 +56,8 @@ jobs:
           python equipe/vitrinista.py avisar
 
   votacao:
-    if: github.event.schedule == '10 23 * * *' || inputs.quem == 'votacao'
+    concurrency: votacao
+    if: github.event.schedule == '10 23 * * *' || github.event.schedule == '37 23 * * *' || github.event.schedule == '23 0 * * *' || inputs.quem == 'votacao'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
