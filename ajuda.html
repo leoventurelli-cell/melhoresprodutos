@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Me ajuda a escolher</title>
 <meta name="claude:search" content="Página em português para criar uma votação de presentes ou compras. A pessoa escolhe dois ou três produtos com preço, escreve uma pergunta e manda para amigos votarem pelo WhatsApp. Fundo laranja vivo, botões amarelos e um celular mostrando a votação. Também serve como enquete de compras ou lista de presentes.">
-<link rel="canonical" href="http://thebestprodutos10.com.br/ajuda.html">
+<link rel="canonical" href="https://thebestprodutos10.com.br/ajuda.html">
 <meta property="og:title" content="Me ajuda a escolher? Vote no seu preferido">
 <meta property="og:description" content="Veja os produtos, toque no melhor e mande o seu voto. Leva 10 segundos.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="http://thebestprodutos10.com.br/ajuda.png">
+<meta property="og:image" content="https://thebestprodutos10.com.br/ajuda.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="description" content="Em dúvida entre dois ou três produtos? Monte uma votação e mande no WhatsApp. Grátis e sem cadastro.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -63,7 +63,7 @@ body.voto .duo{grid-template-columns:minmax(0,1fr);margin-top:28px}body.voto #ti
 @media(max-width:480px){.find{grid-template-columns:minmax(0,1fr) auto}.find #busca{grid-column:1/-1}.box{padding:16px}}
 </style>
 <header class="hero"><div class="w">
-  <div class="top"><span>Ofertas Incríveis</span><a href="http://thebestprodutos10.com.br/">Ofertas de hoje</a></div>
+  <div class="top"><span>Ofertas Incríveis</span><a href="https://thebestprodutos10.com.br/">Ofertas de hoje</a></div>
   <h1 id="tit">Em dúvida? Deixa a família escolher.</h1>
   <p class="lead">Busque o produto, separe dois ou três e mande no WhatsApp ou no Telegram. Os votos voltam na conversa. Grátis e sem cadastro.</p>
   <div class="duo">
@@ -130,8 +130,8 @@ const curto=n=>n.length>60?n.slice(0,58).trim()+'…':n;
 // A votação inteira viaja dentro do próprio link: não precisa de banco de dados.
 const guarda=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const abre=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
-const linkVot=()=>'http://thebestprodutos10.com.br/ajuda.html?v='+guarda([$('q').value.trim(),sel.map(p=>[curto(p.nome),p.preco,p.nota,p.link.split('/').pop(),okImg(p.img)?p.img.split('/').pop():''])]);
-const zap=t=>'https://wa.me/?text='+encodeURIComponent(t),PAG='http://thebestprodutos10.com.br/ajuda.html';
+const linkVot=()=>'https://thebestprodutos10.com.br/ajuda.html?v='+guarda([$('q').value.trim(),sel.map(p=>[curto(p.nome),p.preco,p.nota,p.link.split('/').pop(),okImg(p.img)?p.img.split('/').pop():''])]);
+const zap=t=>'https://wa.me/?text='+encodeURIComponent(t),PAG='https://thebestprodutos10.com.br/ajuda.html';
 const tele=(u,t)=>'https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(t);
 const ev=n=>{if(LIVE)try{const k='ev_'+n;if(!sessionStorage[k]){sessionStorage[k]=1;fetch(API+'?ev='+n,{mode:'no-cors',keepalive:true}).catch(()=>{})}}catch(e){}};
 let pedido=0;

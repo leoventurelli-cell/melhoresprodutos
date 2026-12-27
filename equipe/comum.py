@@ -6,7 +6,7 @@ import unicodedata
 
 import requests
 
-SITE = "http://thebestprodutos10.com.br"
+SITE = "https://thebestprodutos10.com.br"
 API = "https://script.google.com/macros/s/AKfycbwTTnXCRu8VaoSuJxq6G-Ifa3bgDXGcH6FZKzJbVlKfN_vyoXl6cxQwI0p6nPKIMD_KjQ/exec"
 
 

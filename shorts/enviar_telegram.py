@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 import requests
 
 VITRINE = "https://ofertas-incriveis-vitrine.leo-venturelli.chatgpt.site"
-SITE = "http://thebestprodutos10.com.br"
+SITE = "https://thebestprodutos10.com.br"
 DESTINO = "@vendasarima"
 
 def api(token, metodo, payload, arquivo=None):
