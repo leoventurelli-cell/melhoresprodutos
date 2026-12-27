@@ -7,8 +7,7 @@
 | Meu primeiro robô de trading: da ideia no papel ao MetaTrader 5 | 29,90 | robo2.html | BLOQUEADO pela Kiwify em 27/12/2026: fora do site e do Pinterest |
 
 ## Fila de temas (marcar com x quando publicado)
-- [ ] Emagrecimento: comer melhor sem dieta radical
-- [ ] Fitness: treino em casa para quem está começando
+- aguardando ok: Chega de dieta maluca (emagrecimento e fitness), 18 páginas, preço sugerido 24,90, preparado em 27/12/2026
 - [ ] Saúde: dormir melhor
 - [ ] Beleza: rotina de pele simples e barata
 - [ ] Compras: como comprar pela internet sem cair em golpe
