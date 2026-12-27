@@ -17,6 +17,8 @@ PINOS, FONTE = RAIZ / "pinos", str(Path(__file__).with_name("ArchivoBlack-Regula
 L, A = 1000, 1500
 SUN, INK, HOT = (255, 210, 63), (29, 18, 16), (217, 58, 13)
 LIVROS = [  # arquivo da pagina, capa, chamada, descricao, data
+    ("dieta.html", "dieta.png", "Chega de dieta maluca", "Chega de dieta maluca: 30 dias para comer melhor e se mexer mais",
+     "E-book em PDF com hábitos simples, treino em casa e plano de 30 dias. Conteúdo educativo, sem promessa de perda de peso.", "2026-12-27"),
     ("robo.html", "robo.png", "Seu robô passa no teste?", "Robô de trading: como testar antes de arriscar seu dinheiro",
      "E-book em PDF que ensina a testar um robô de trading no MetaTrader 5, em conta demo. Conteúdo educativo, sem promessa de lucro.", "2026-12-26"),
 ]

@@ -5,9 +5,10 @@
 |---|---|---|---|
 | Robô de trading: como testar antes de arriscar seu dinheiro | 19,90 | robo.html | https://pay.kiwify.com.br/qTHDASN |
 | Meu primeiro robô de trading: da ideia no papel ao MetaTrader 5 | 29,90 | robo2.html | BLOQUEADO pela Kiwify em 27/12/2026: fora do site e do Pinterest |
+| Chega de dieta maluca: 30 dias para comer melhor e se mexer mais | 24,90 | dieta.html | https://pay.kiwify.com.br/po2tarm |
 
 ## Fila de temas (marcar com x quando publicado)
-- aguardando ok: Chega de dieta maluca (emagrecimento e fitness), 18 páginas, preço sugerido 24,90, preparado em 27/12/2026
+- [x] Emagrecimento e fitness: Chega de dieta maluca (publicado em 27/12/2026)
 - [ ] Saúde: dormir melhor
 - [ ] Beleza: rotina de pele simples e barata
 - [ ] Compras: como comprar pela internet sem cair em golpe
