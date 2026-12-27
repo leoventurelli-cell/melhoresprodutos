@@ -5,10 +5,10 @@
 |---|---|---|---|
 | Robô de trading: como testar antes de arriscar seu dinheiro | 19,90 | robo.html | https://pay.kiwify.com.br/qTHDASN |
 | Meu primeiro robô de trading: da ideia no papel ao MetaTrader 5 | 29,90 | robo2.html | BLOQUEADO pela Kiwify em 27/12/2026: fora do site e do Pinterest |
-| Chega de dieta maluca: 30 dias para comer melhor e se mexer mais | 24,90 | dieta.html | https://pay.kiwify.com.br/po2tarm |
+| Chega de dieta maluca: 30 dias para comer melhor e se mexer mais | 24,90 | dieta.html | cadastrado, checkout indisponivel (https://pay.kiwify.com.br/po2tarm) |
 
 ## Fila de temas (marcar com x quando publicado)
-- [x] Emagrecimento e fitness: Chega de dieta maluca (publicado em 27/12/2026)
+- aguardando ok: Chega de dieta maluca (emagrecimento e fitness). Pronto, mas sem plataforma: checkout da conta Kiwify indisponivel desde 27/12/2026. Nao fazer livro novo ate resolver onde vender.
 - [ ] Saúde: dormir melhor
 - [ ] Beleza: rotina de pele simples e barata
 - [ ] Compras: como comprar pela internet sem cair em golpe
@@ -20,6 +20,12 @@ Politica: https://kiwify.com.br/politica-de-conteudo/ (conferir de novo a cada l
 - loterias e apostas; piramide; conteudo que leve o comprador para fora por link externo;
 - imagem, voz ou nome de menor de 18 anos; conteudo de baixa qualidade ou insuficiente.
 Se um produto for bloqueado, nao recadastrar com outro nome: falar com o suporte.
+
+## Regras da Hotmart (lidas em 27/12/2026; conferir de novo)
+- Nao aceita conteudo ministrado por quem nao cumpre as condicoes legais da profissao: saude, nutricao e treino pedem profissional habilitado como autor ou revisor.
+- Pode deixar pendente conteudo generico ou gerado por IA: precisa de experiencia real, exemplos e aprofundamento do autor. Nao esconder o uso de IA se perguntarem.
+- Sem promessa de cura, resultado garantido ou lucro.
+Politica: https://hotmart.com/pt-br/legal/politicas-de-uso
 
 ## Padrão
 - 18 a 25 páginas A4, português simples, tabelas, exercícios, plano com lista para marcar, perguntas, glossário e aviso.
