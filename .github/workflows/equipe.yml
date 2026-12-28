@@ -1,14 +1,14 @@
 name: Equipe de vendas
 
-# Horarios reserva: 08h27 (guias), 20h37 e 21h23 (votacao); o programa confere antes e nao repete.
-# Vitrinista + Mensageiro: todo dia 06h40 | Votacao no Telegram: todo dia 20h10 | Relatorio do dia: 22h40 | Gerente: segunda 08h20 (Brasilia)
+# Horarios reserva: 08h27 (guias), 18h37 e 19h23 (votacao); o programa confere antes e nao repete.
+# Vitrinista + Mensageiro: todo dia 06h40 | Votacao no Telegram: todo dia 17h10 | Relatorio do dia: 22h40 | Gerente: segunda 08h20 (Brasilia)
 on:
   schedule:
     - cron: "40 9 * * *"
     - cron: "27 11 * * *"
-    - cron: "10 23 * * *"
-    - cron: "37 23 * * *"
-    - cron: "23 0 * * *"
+    - cron: "10 20 * * *"
+    - cron: "37 21 * * *"
+    - cron: "23 22 * * *"
     - cron: "20 11 * * 1"
     - cron: "40 1 * * *"
   push:
@@ -57,7 +57,7 @@ jobs:
 
   votacao:
     concurrency: votacao
-    if: github.event.schedule == '10 23 * * *' || github.event.schedule == '37 23 * * *' || github.event.schedule == '23 0 * * *' || inputs.quem == 'votacao'
+    if: github.event.schedule == '10 20 * * *' || github.event.schedule == '37 21 * * *' || github.event.schedule == '23 22 * * *' || inputs.quem == 'votacao'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

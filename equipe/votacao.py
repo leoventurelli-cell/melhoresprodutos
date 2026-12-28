@@ -26,19 +26,31 @@ def montar(tema, itens):
 BRT = dt.timezone(dt.timedelta(hours=-3))
 
 
-def ja_saiu_hoje():
-    """Olha o proprio canal: se a Bia ja postou hoje, os horarios reserva nao repetem."""
-    r = requests.get(f"https://t.me/s/{DESTINO.lstrip('@')}", timeout=30)
-    r.raise_for_status()
-    blocos = r.text.split("tgme_widget_message_wrap")[1:]
-    if not blocos:
-        raise SystemExit("Nao consegui conferir o canal; nada foi enviado para nao repetir.")
-    hoje = dt.datetime.now(BRT).date()
-    for b in blocos:
+def saiu_no_dia(dia):
+    """Olha o proprio canal: True se a Bia postou naquele dia, False se nao, None se nao der para saber."""
+    try:
+        r = requests.get(f"https://t.me/s/{DESTINO.lstrip('@')}", timeout=30)
+        r.raise_for_status()
+    except requests.RequestException:
+        return None
+    dias = []
+    for b in r.text.split("tgme_widget_message_wrap")[1:]:
         quando = re.search(r'<time[^>]*datetime="([^"]+)"', b)
-        if "a Bia, o rob" in b and quando and dt.datetime.fromisoformat(quando.group(1)).astimezone(BRT).date() == hoje:
+        if not quando:
+            continue
+        dias.append(dt.datetime.fromisoformat(quando.group(1)).astimezone(BRT).date())
+        if "a Bia, o rob" in b and dias[-1] == dia:
             return True
-    return False
+    # so da para dizer "nao" se a pagina mostra o canal desde antes daquele dia terminar
+    return False if dias and min(dias) <= dia else None
+
+
+def ja_saiu_hoje():
+    """Se a Bia ja postou hoje, os horarios reserva nao repetem."""
+    saiu = saiu_no_dia(dt.datetime.now(BRT).date())
+    if saiu is None:
+        raise SystemExit("Nao consegui conferir o canal; nada foi enviado para nao repetir.")
+    return saiu
 
 
 def main():

@@ -30,6 +30,8 @@ def relatorio(c, hoje):
             f"**O que eu faria:** {dica}\n\nCada pessoa conta uma vez por visita. As vendas e a comissão aparecem só no painel da Shopee.")
 
 
+from votacao import saiu_no_dia  # noqa: E402
+
 BRT = dt.timezone(dt.timedelta(hours=-3))
 RAIZ = Path(__file__).resolve().parent.parent
 
@@ -56,7 +58,7 @@ def trabalhos_de_hoje(s, hoje):
     return feitos
 
 
-def diario(feitos, ofertas, c, hoje):
+def diario(feitos, ofertas, c, hoje, votou=None):
     h, br = str(hoje), f"{hoje:%d/%m}"
     n = c.get(h, {})
     posts = [o for o in ofertas if dt.datetime.fromtimestamp(o.get("t", 0) / 1000, BRT).date() == hoje]
@@ -67,7 +69,7 @@ def diario(feitos, ofertas, c, hoje):
     falha = lambda nome: " ⚠️ Houve falha em pelo menos uma tentativa." if not all(feitos.get(nome, [True])) else ""
     linhas = [
         ("Tico, vendedor do Telegram", f"Postou {len(posts)} oferta(s) no canal." if posts else "⚠️ Não postou nenhuma oferta hoje."),
-        ("Bia, votações", ("Fez a votação do dia no canal." if any(feitos.get("votacao", [])) else "⚠️ Ainda não fez votação hoje.") + falha("votacao")),
+        ("Bia, votações", {True: "Fez a votação do dia no canal.", False: "⚠️ Não fez votação neste dia.", None: "Não consegui conferir a votação no canal."}[votou] + falha("votacao")),
         ("Duda, vídeos", (f"Publicou {len(videos)} vídeo(s) no YouTube e no Telegram: " + "; ".join(f"[{v['titulo']}]({v['url']})" for v in videos) + "." if videos else "⚠️ Não publicou vídeo hoje.") + falha("short")),
         ("Vítor, guias", ((f"Criou o guia: " + ", ".join(f"[{k.replace('-', ' ')}]({SITE}/guia/{k}.html)" for k in novos) + ". ") if novos else "Não criou guia novo hoje. ") + f"Conferiu os preços de {len(precos)} guia(s) antigo(s)." + falha("vitrinista")),
         ("Rita, buscadores", "Avisou os buscadores sobre as páginas do dia." if any(feitos.get("vitrinista", [])) else "Não houve página para avisar."),
@@ -103,7 +105,7 @@ def main():
         # o GitHub as vezes atrasa: de madrugada ou de manha, o relatorio e do dia anterior
         if dt.datetime.now(BRT).hour < 12:
             hoje -= dt.timedelta(days=1)
-        corpo = diario(trabalhos_de_hoje(s, hoje), chamar().get("ofertas", []), d["contadores"], hoje)
+        corpo = diario(trabalhos_de_hoje(s, hoje), chamar().get("ofertas", []), d["contadores"], hoje, saiu_no_dia(hoje))
         abrir_aviso(s, "Relatório do dia", f"Relatório do dia {hoje:%d/%m}", corpo)
     else:
         abrir_aviso(s, "Resumo da semana", f"Resumo da semana até {hoje:%d/%m}", relatorio(d["contadores"], hoje))
