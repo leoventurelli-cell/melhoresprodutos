@@ -55,7 +55,7 @@ def ja_saiu_hoje():
 
 def main():
     if "--teste" not in sys.argv:
-        if not 8 <= dt.datetime.now(BRT).hour < 23:
+        if not 12 <= dt.datetime.now(BRT).hour < 23:
             return print("Fora do horario de votacao.")
         if ja_saiu_hoje():
             return print("A votacao de hoje ja saiu.")

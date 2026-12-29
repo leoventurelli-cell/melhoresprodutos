@@ -1,6 +1,6 @@
 name: Equipe de vendas
 
-# Horarios reserva: 08h27 (guias), 18h37 e 19h23 (votacao); o programa confere antes e nao repete.
+# Horarios reserva: 08h27 (guias). A votacao tenta em toda execucao entre 12h e 23h; o programa confere antes e nao repete.
 # Vitrinista + Mensageiro: todo dia 06h40 | Votacao no Telegram: todo dia 17h10 | Relatorio do dia: 22h40 | Gerente: segunda 08h20 (Brasilia)
 on:
   schedule:
@@ -14,6 +14,10 @@ on:
   push:
     branches: [main]
     paths: ["equipe/ligar.txt"]
+  # o GitHub atrasa muito os horarios: a votacao tambem pega carona quando um video termina
+  workflow_run:
+    workflows: ["Shorts NEXVENDAS"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       quem:
@@ -28,7 +32,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: equipe-${{ github.event.schedule || inputs.quem || 'push' }}
+  group: equipe-${{ github.event.schedule || inputs.quem || github.event_name }}
 
 jobs:
   vitrinista:
@@ -57,7 +61,7 @@ jobs:
 
   votacao:
     concurrency: votacao
-    if: github.event.schedule == '10 20 * * *' || github.event.schedule == '37 21 * * *' || github.event.schedule == '23 22 * * *' || inputs.quem == 'votacao'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_run' || inputs.quem == 'votacao'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
