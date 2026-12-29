@@ -1,14 +1,18 @@
 {
  "garrafas-termicas-ate-80-reais": {
   "criada": "2026-12-26",
-  "atualizada": "2026-12-28"
+  "atualizada": "2026-12-29"
  },
  "fones-bluetooth-ate-100-reais": {
   "criada": "2026-12-27",
-  "atualizada": "2026-12-28"
+  "atualizada": "2026-12-29"
  },
  "smartwatches-ate-150-reais": {
   "criada": "2026-12-28",
-  "atualizada": "2026-12-28"
+  "atualizada": "2026-12-29"
+ },
+ "caixas-de-som-bluetooth-ate-150-reais": {
+  "criada": "2026-12-29",
+  "atualizada": "2026-12-29"
  }
 }
