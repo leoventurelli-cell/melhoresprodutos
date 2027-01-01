@@ -1,26 +1,30 @@
 {
  "garrafas-termicas-ate-80-reais": {
   "criada": "2026-12-26",
-  "atualizada": "2026-12-31"
+  "atualizada": "2027-01-01"
  },
  "fones-bluetooth-ate-100-reais": {
   "criada": "2026-12-27",
-  "atualizada": "2026-12-31"
+  "atualizada": "2027-01-01"
  },
  "smartwatches-ate-150-reais": {
   "criada": "2026-12-28",
-  "atualizada": "2026-12-31"
+  "atualizada": "2027-01-01"
  },
  "caixas-de-som-bluetooth-ate-150-reais": {
   "criada": "2026-12-29",
-  "atualizada": "2026-12-31"
+  "atualizada": "2027-01-01"
  },
  "cameras-de-seguranca-wi-fi-ate-150-reais": {
   "criada": "2026-12-30",
-  "atualizada": "2026-12-31"
+  "atualizada": "2027-01-01"
  },
  "carregadores-portateis-ate-120-reais": {
   "criada": "2026-12-31",
-  "atualizada": "2026-12-31"
+  "atualizada": "2027-01-01"
+ },
+ "teclados-sem-fio-ate-150-reais": {
+  "criada": "2027-01-01",
+  "atualizada": "2027-01-01"
  }
 }
